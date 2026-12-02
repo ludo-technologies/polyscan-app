@@ -68,7 +68,7 @@
 			},
 			{
 				"q": "Which languages does it support?",
-				"a": "Python, JavaScript, TypeScript, Go, Rust, C++ and Java. Complexity and duplicate code are measured for every language. Unused code is measured for Python and JavaScript/TypeScript, dependencies for Python, JavaScript/TypeScript, Go and Java, and the design of parts for every language except C++. An area that is not measured is left out of the score rather than counted as clean. Credentials and vulnerable libraries are checked in every language."
+				"a": "Python, JavaScript, TypeScript, Go, Rust, C++ and Java. Complexity and duplicate code are measured for every language. Unused code is measured for Python, dependencies for Python, JavaScript/TypeScript, Go and Java, and the design of parts for every language except C++. An area that is not measured is left out of the score rather than counted as clean. Credentials and vulnerable libraries are checked in every language."
 			},
 			{
 				"q": "Is it open source?",
@@ -169,7 +169,8 @@
 				"On-time rate against due dates, and what is overdue",
 				"PDF export of the summary"
 			],
-			"cta": "Contact us"
+			"cta": "Contact us",
+			"note": "For now, the executive summary and the dashboard cover repositories owned by the GitHub account you sign in with. Repositories owned by an organization are not supported yet."
 		}
 	},
 	"setup": {
@@ -449,7 +450,9 @@
 			"before": "142 findings from the analysis tools",
 			"after": "6 recommendations from the AI",
 			"example": "Example figures"
-		}
+		},
+		"coverageNote": "What can be measured depends on the language.",
+		"coverageLink": "See what is measured for each language"
 	},
 	"steps": {
 		"title": "All it takes to start is the install.",
@@ -543,12 +546,7 @@
 					"security": "Credentials, vulnerable libraries, exploitable code patterns"
 				},
 				{
-					"language": "JavaScript / TypeScript",
-					"quality": "Complexity, duplication, unused code, dependencies, design of parts",
-					"security": "Credentials, vulnerable libraries"
-				},
-				{
-					"language": "Go / Java",
+					"language": "JavaScript / TypeScript / Go / Java",
 					"quality": "Complexity, duplication, dependencies, design of parts",
 					"security": "Credentials, vulnerable libraries"
 				},
@@ -567,7 +565,7 @@
 		},
 		"pr": {
 			"title": "Pull request review (optional)",
-			"body": "When turned on, Polyscan analyzes what a pull request changed and comments on added complexity and duplication before the merge. The scheduled audit looks at the whole codebase; this catches new problems as they come in."
+			"body": "When turned on, Polyscan analyzes what a pull request changed and comments on problems such as logic that has become too complicated, before the merge. The scheduled audit looks at the whole codebase; this catches new problems as they come in. Duplicated code and security problems are found by the scheduled audit, which sees the whole repository."
 		},
 		"config": {
 			"title": "One file for settings",

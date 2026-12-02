@@ -7,10 +7,10 @@ Polyscan is installed as a GitHub App. On each audit the analyzers measure the s
 Important notes:
 - The GitHub App is free with every feature on public repositories; Pro ($10/month) covers private repositories. Install at https://github.com/apps/polyscan-app.
 - Every audit also scans the repository for committed credentials and for dependencies with known vulnerabilities, and reports a security score. These findings are listed as the scanners reported them; the agent's code reading applies to the code quality findings. The scan is automated and does not replace a professional security assessment.
-- Audits run weekly by default (daily or monthly via `.github/polyscan.yml`). Pull request review is opt-in with `pr_review: true`.
+- Audits run weekly by default (daily or monthly via `.github/polyscan.yml`). Pull request review is opt-in with `pr_review: true`. It does not run duplicate-code detection or the security scan; those belong to the scheduled audit, which sees the whole repository.
 - Code is analyzed by a local LLM running on the operator's own premises. It is not sent to external generative AI APIs and is not stored.
 - The analysis engine is open source (MIT) and also runs locally as a CLI: pyscn analyzes Python (`uvx pyscn@latest analyze .`); polyscan analyzes JavaScript, TypeScript, Go, Rust, C++, and Java (`npx polyscan analyze .`). The `jscan` npm package is deprecated and now runs polyscan.
-- Language coverage: complexity and duplicate code are measured for every language. Dead code is measured for Python and JavaScript/TypeScript; dependencies for Python, JavaScript/TypeScript, Go, and Java; class design for every language except C++. A dimension a language does not have is left out of its score rather than counted as clean.
+- Language coverage: complexity and duplicate code are measured for every language. In the App's scheduled audits, dead code is reported for Python only (the CLI also measures it for JavaScript/TypeScript); dependencies for Python, JavaScript/TypeScript, Go, and Java; class design for every language except C++. A dimension a language does not have is left out of its score rather than counted as clean.
 - Both analyzers are built on `core`, a language-agnostic Go module, developed at https://github.com/ludo-technologies/polyscan.
 - Polyscan measures structure, not style. It complements linters and formatters rather than replacing them.
 

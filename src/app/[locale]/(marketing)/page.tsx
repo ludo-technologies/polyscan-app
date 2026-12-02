@@ -303,6 +303,13 @@ export default async function Home() {
 						</ul>
 					</div>
 
+					<p className="mt-5 text-sm text-[var(--text-muted)]">
+						{t("quality.coverageNote")}{" "}
+						<Link href="/pyscn-bot/how-it-works" className="lp-link">
+							{t("quality.coverageLink")}
+						</Link>
+					</p>
+
 					<div className="mt-14 grid items-center gap-10 rounded-2xl bg-[var(--lp-wash)] p-7 sm:p-10 lg:grid-cols-2 lg:gap-16">
 						<div>
 							<h3 className="text-2xl font-bold leading-snug">
@@ -472,6 +479,9 @@ export default async function Home() {
 							>
 								{t("pricing.enterprise.cta")}
 							</Link>
+							<p className="mt-4 text-sm leading-relaxed text-[var(--text-muted)]">
+								{t("pricing.enterprise.note")}
+							</p>
 						</div>
 					</div>
 				</div>

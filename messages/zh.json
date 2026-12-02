@@ -68,7 +68,7 @@
 			},
 			{
 				"q": "支持哪些语言?",
-				"a": "支持 Python、JavaScript、TypeScript、Go、Rust、C++ 和 Java。复杂度和重复代码对所有语言都会测量。未使用的代码针对 Python 和 JavaScript/TypeScript，依赖关系针对 Python、JavaScript/TypeScript、Go 和 Java，模块设计针对 C++ 以外的语言。未测量的项目不计入评分，也不视为没有问题。凭证和漏洞依赖库的检查适用于所有语言。"
+				"a": "支持 Python、JavaScript、TypeScript、Go、Rust、C++ 和 Java。复杂度和重复代码对所有语言都会测量。未使用的代码针对 Python，依赖关系针对 Python、JavaScript/TypeScript、Go 和 Java，模块设计针对 C++ 以外的语言。未测量的项目不计入评分，也不视为没有问题。凭证和漏洞依赖库的检查适用于所有语言。"
 			},
 			{
 				"q": "是开源的吗?",
@@ -169,7 +169,8 @@
 				"处理期限的达成率，以及已逾期的事项",
 				"摘要可导出为 PDF"
 			],
-			"cta": "联系我们"
+			"cta": "联系我们",
+			"note": "目前，面向管理层的摘要和仪表盘只涵盖登录的 GitHub 账号所拥有的仓库，尚不支持 Organization 拥有的仓库。"
 		}
 	},
 	"setup": {
@@ -449,7 +450,9 @@
 			"before": "分析工具检出 142 项",
 			"after": "AI 筛选后的改进建议 6 条",
 			"example": "数字仅为示例"
-		}
+		},
+		"coverageNote": "可测量的项目因语言而异。",
+		"coverageLink": "查看各语言的支持情况"
 	},
 	"steps": {
 		"title": "开始使用，只需要安装。",
@@ -543,12 +546,7 @@
 					"security": "凭证、漏洞依赖库、容易被利用的写法"
 				},
 				{
-					"language": "JavaScript / TypeScript",
-					"quality": "复杂度、重复、未使用的代码、依赖关系、模块设计",
-					"security": "凭证、漏洞依赖库"
-				},
-				{
-					"language": "Go / Java",
+					"language": "JavaScript / TypeScript / Go / Java",
 					"quality": "复杂度、重复、依赖关系、模块设计",
 					"security": "凭证、漏洞依赖库"
 				},
@@ -567,7 +565,7 @@
 		},
 		"pr": {
 			"title": "Pull Request 审查（可选）",
-			"body": "在设置中开启后，Polyscan 会分析 Pull Request 改动的部分，并在合并前就变复杂的地方和重复代码发表评论。定期审计看的是整个代码库，而这里是在新问题进入时当场提醒。"
+			"body": "在设置中开启后，Polyscan 会分析 Pull Request 改动的部分，并在合并前就逻辑变得过于复杂等问题发表评论。定期审计看的是整个代码库，而这里是在新问题进入时当场提醒。重复代码和安全问题由查看整个仓库的定期审计来检测。"
 		},
 		"config": {
 			"title": "设置只需一个文件",
