@@ -218,8 +218,11 @@ function toRecommendationCategory(
 
 	switch (value.trim().toLowerCase()) {
 		case "security":
+		case "secret":
+		case "vulnerable_dependency":
 			return "Security";
 		case "architecture":
+		case "arch_violation":
 			return "Architecture";
 		case "complexity":
 			return "Complexity";
@@ -229,12 +232,15 @@ function toRecommendationCategory(
 		case "deadcode":
 			return "Dead Code";
 		case "duplication":
+		case "clone":
 			return "Duplication";
 		case "dependency":
+		case "circular_dependency":
 			return "Dependency";
 		case "coupling":
 			return "Coupling";
 		case "maintainability":
+		case "lcom":
 			return "Maintainability";
 		case "testing":
 			return "Testing";
@@ -388,15 +394,35 @@ function formatIssueEvidence(issue: BotIssue): string | null {
 	);
 }
 
+/* The two scanner findings whose stored description is only an identifier
+   (a gitleaks rule, a package and version): what they mean and what to do. */
+const SCANNER_FINDINGS: Record<
+	string,
+	{ title: (subject: string) => string; action: string }
+> = {
+	secret: {
+		title: (rule) => `Credential committed to the repository (${rule})`,
+		action:
+			"Revoke and rotate the credential, then remove it from the code and its history.",
+	},
+	vulnerable_dependency: {
+		title: (dependency) => `Vulnerable dependency: ${dependency}`,
+		action:
+			"Upgrade the dependency to a version without the listed advisories.",
+	},
+};
+
 function fromIssue(
 	issue: BotIssue,
 	index: number,
 	now: Date,
 ): EnterpriseRecommendation | null {
+	const description = getFirstString(issue.Description, issue.description);
+	const scanner = SCANNER_FINDINGS[issue.Type ?? issue.type ?? ""];
 	const titleSource = getFirstString(
 		issue.title,
-		issue.Description,
-		issue.description,
+		scanner && description ? scanner.title(description) : null,
+		description,
 		issue.recommendation,
 		issue.suggestedAction,
 	);
@@ -417,6 +443,7 @@ function fromIssue(
 	const suggestedAction = getFirstString(
 		issue.suggestedAction,
 		issue.recommendation,
+		scanner?.action,
 		ACTION_BY_CATEGORY[category],
 	);
 	const status = getFirstString(issue.status, "New") ?? "New";
