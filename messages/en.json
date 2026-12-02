@@ -219,141 +219,6 @@
 			"message": "Something went wrong on our side. Please open the link again in a few minutes."
 		}
 	},
-	"tech": {
-		"agent": {
-			"flow": {
-				"result": {
-					"desc": "validate_and_process() has complexity 18 and duplicates code in admin.py. Extract shared logic to utils/validation.py.",
-					"title": "Review comment generated"
-				},
-				"step1": {
-					"result": "utils.py has a function with complexity 18",
-					"thought": "Let me check the complexity first",
-					"tool": "pyscn complexity ./src"
-				},
-				"step2": {
-					"result": "validate_and_process() is 80 lines long",
-					"thought": "Complexity is high. Let me read the code",
-					"tool": "read_file(\"src/utils.py\")"
-				},
-				"step3": {
-					"result": "Same code exists in admin.py (87% match)",
-					"thought": "This looks like duplicated logic. Let me check",
-					"tool": "pyscn clones ./src"
-				},
-				"step4": {
-					"thought": "Found the issues. Time to write suggestions"
-				},
-				"title": "Example: Analyzing a complex function"
-			},
-			"logic": {
-				"p1": "The AI agent doesn't stop at one analysis. It looks at results, thinks about what else might be wrong, and keeps investigating.",
-				"p2": "Just like a human code reviewer, it reads code and digs deeper when something looks off.",
-				"title": "Why this approach?"
-			},
-			"p1": "Unlike simple LLM wrappers, Polyscan's AI agent <strong>thinks before acting</strong>. It examines results, decides what to investigate next, and calls the right tool—just like a human reviewer.",
-			"subtitle": "Deciding which tool to use next based on results",
-			"title": "How the AI Agent Analyzes Code",
-			"tools": {
-				"architecture": {
-					"desc": "Visualizes module dependencies and detects circular imports",
-					"name": "Architecture"
-				},
-				"clones": {
-					"desc": "Detects copy-pasted code blocks",
-					"name": "Code Clones"
-				},
-				"complexity": {
-					"desc": "Measures cyclomatic complexity of functions",
-					"name": "Complexity"
-				},
-				"coupling": {
-					"desc": "Analyzes dependencies between modules",
-					"name": "Coupling"
-				},
-				"deadcode": {
-					"desc": "Finds unused functions, variables, imports",
-					"name": "Dead Code"
-				},
-				"title": "Static Analysis Tools"
-			}
-		},
-		"backToHome": "Back to Polyscan",
-		"cta": {
-			"button": "Install Free",
-			"p1": "Install Polyscan and create a PR. See the difference in your first review.",
-			"title": "Try It on Your Repository"
-		},
-		"example": {
-			"body": "<code>validate_and_process()</code> has cyclomatic complexity of <strong>18</strong> (threshold: 15). Complex functions are harder to test and more prone to bugs.",
-			"heading": "High Complexity Function",
-			"label": "Polyscan comment on your PR",
-			"suggestion": "Split into <code>validate_schema()</code>, <code>validate_constraints()</code>, and <code>process_validated()</code>.",
-			"title": "Example Reviews"
-		},
-		"example2": {
-			"body": "Lines 45-62 in <code>user.py</code> and lines 23-40 in <code>admin.py</code> contain nearly identical code (<strong>87% match</strong>).",
-			"heading": "Same code in two places",
-			"suggestion": "Move the shared logic to <code>utils/validation.py</code>. You won't have to fix the same bug twice."
-		},
-		"features": {
-			"audit": {
-				"badge": "Weekly to Daily",
-				"desc": "Scans your entire repository weekly. Identifies complexity hotspots, dead code, duplications, and architectural issues. Creates a GitHub Issue with health score and prioritized recommendations.",
-				"title": "Code Audit"
-			},
-			"review": {
-				"badge": "On Changes",
-				"desc": "Automatically reviews pull requests. Catches problems in new code before they're merged. Complements the weekly audit with real-time feedback.",
-				"title": "PR Code Review"
-			}
-		},
-		"languages": {
-			"item1": {
-				"desc": "Mutable default arguments and circular imports in Python; unsafe any and unused exports in TypeScript",
-				"title": "Language-specific issues"
-			},
-			"item2": {
-				"desc": "AST-based parsing tracks variable scope and function calls precisely",
-				"title": "Accurate analysis"
-			},
-			"item3": {
-				"desc": "\"Complexity 18\" instead of \"looks complex\". Numbers you can act on",
-				"title": "Concrete metrics"
-			},
-			"p1": "Polyscan uses dedicated static analysis engines — <strong>pyscn</strong> for Python and <strong>polyscan</strong> for JavaScript/TypeScript, Go, Rust, and C++. They parse the AST to understand your code deeply—not just pattern matching. Complexity and duplicate code cover every language; dead code, dependency, and class design analysis are available for Python and JavaScript/TypeScript today.",
-			"title": "Built on dedicated analyzers per language"
-		},
-		"problem": {
-			"p1": "AI tools like Copilot and Claude are generating more code than ever. Developers are shipping faster, but <strong>who's watching the codebase?</strong>",
-			"p2": "Technical debt accumulates silently. Complex functions, dead code, and duplicated logic slip through PR reviews and pile up over time.",
-			"p3": "You need a system that <strong>autonomously maintains</strong> your code. Not just reviewing PRs, but continuously monitoring your entire codebase.",
-			"title": "Code Quality in the AI Coding Era"
-		},
-		"security": {
-			"item1": {
-				"desc": "Your code is analyzed by a local LLM running in our on-premises environment. It is not sent to external generative AI APIs.",
-				"title": "Processed on premises"
-			},
-			"item2": {
-				"desc": "We don't store your code. Once the review is generated and posted to GitHub, the code is discarded.",
-				"title": "Not Stored"
-			},
-			"item3": {
-				"desc": "Polyscan only requests permissions it needs: read code, write PR comments, create issues for audit reports.",
-				"title": "GitHub Permissions"
-			},
-			"link": "Read our full Privacy Policy",
-			"p1": "We understand security concerns. Here's exactly what happens to your code:",
-			"title": "Your Code is Safe"
-		},
-		"solution": {
-			"p1": "Polyscan doesn't wait for pull requests. It <strong>proactively scans your entire codebase</strong> on a schedule, finds architectural issues, and reports them before they become critical.",
-			"title": "Polyscan: Autonomous Code Maintenance"
-		},
-		"subtitle": "Static analysis meets AI agent. Accurate reviews you can trust.",
-		"title": "How Polyscan Works"
-	},
 	"trial": {
 		"badge": "14-Day Free Trial",
 		"hero": "Install Free"
@@ -615,5 +480,72 @@
 		"howItWorks": "How it works in detail",
 		"docs": "Documentation",
 		"source": "Source code"
+	},
+	"how": {
+		"title": "How Polyscan works",
+		"subtitle": "What happens between the install and the report.",
+		"flow": {
+			"title": "What an audit does",
+			"steps": [
+				{
+					"title": "Fetch the code",
+					"body": "Polyscan fetches the repository from GitHub. Audits run on a schedule (weekly by default) and skip repositories that have not changed since the last one."
+				},
+				{
+					"title": "Measure with analysis tools",
+					"body": "Open source analysis engines measure complexity, duplicated code, unused code and the dependencies between parts, across the whole repository. The same code always produces the same numbers."
+				},
+				{
+					"title": "Scan for security problems",
+					"body": "It looks for API keys and passwords left in the code, and for libraries with known vulnerabilities. For Python it also detects code patterns that are easy to exploit."
+				},
+				{
+					"title": "The AI reads the code and narrows it down",
+					"body": "For the important findings, the AI reads the code in question and drops false alarms and deliberate design choices. What remains becomes up to ten recommendations, each with the file and line."
+				},
+				{
+					"title": "Report in a GitHub Issue",
+					"body": "The overall score, the score for each area, the security findings and the recommendations go into a single Issue. Later audits update that Issue and add a comment with what changed since last time."
+				}
+			]
+		},
+		"why": {
+			"title": "Why analysis tools and AI together",
+			"p1": "Analysis tools cover the whole repository, by the same standard every time. What they cannot do is tell whether a finding is a real problem or something written that way on purpose. When hundreds of warnings arrive unfiltered, people stop reading them.",
+			"p2": "An AI on its own can read code and judge it, but what it looks at and how it judges change from run to run. Polyscan splits the work: tools measure, the AI judges. Because the AI starts from the measurements and then reads the code, every recommendation comes with the file and line it rests on.",
+			"note": "Security findings are listed as the scanners reported them. The AI narrows down the code quality findings."
+		},
+		"coverage": {
+			"title": "What is measured for each language",
+			"language": "Language",
+			"quality": "Code quality",
+			"security": "Security",
+			"rows": [
+				{
+					"language": "Python",
+					"quality": "Complexity, duplication, unused code, dependencies, design of parts",
+					"security": "Credentials, vulnerable libraries, exploitable code patterns"
+				},
+				{
+					"language": "JavaScript / TypeScript",
+					"quality": "Complexity, duplication, unused code, dependencies, design of parts",
+					"security": "Credentials, vulnerable libraries"
+				},
+				{
+					"language": "Go / Rust / C++",
+					"quality": "Complexity, duplication",
+					"security": "Credentials, vulnerable libraries"
+				}
+			],
+			"note": "An area that is not measured is left out of the score. It is never counted as clean."
+		},
+		"pr": {
+			"title": "Pull request review (optional)",
+			"body": "When turned on, Polyscan analyzes what a pull request changed and comments on added complexity and duplication before the merge. The scheduled audit looks at the whole codebase; this catches new problems as they come in."
+		},
+		"config": {
+			"title": "One file for settings",
+			"body": "With no file, Polyscan runs on its defaults. To change them, add .github/polyscan.yml to the repository. It sets the report language, the directories to audit, the audit interval and pull request review."
+		}
 	}
 }

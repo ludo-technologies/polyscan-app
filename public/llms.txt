@@ -6,6 +6,7 @@ Polyscan is installed as a GitHub App. On each audit the analyzers measure the s
 
 Important notes:
 - The GitHub App is free with every feature on public repositories; Pro ($10/month) covers private repositories. Install at https://github.com/apps/polyscan-app.
+- Every audit also scans the repository for committed credentials and for dependencies with known vulnerabilities, and reports a security score. These findings are listed as the scanners reported them; the agent's code reading applies to the code quality findings. The scan is automated and does not replace a professional security assessment.
 - Audits run weekly by default (daily or monthly via `.github/polyscan.yml`). Pull request review is opt-in with `pr_review: true`.
 - Code is analyzed by a local LLM running on the operator's own premises. It is not sent to external generative AI APIs and is not stored.
 - The analysis engine is open source (MIT) and also runs locally as a CLI: pyscn analyzes Python (`uvx pyscn@latest analyze .`); polyscan analyzes JavaScript, TypeScript, Go, Rust, and C++ (`npx polyscan analyze .`). The `jscan` npm package is deprecated and now runs polyscan.
@@ -16,7 +17,7 @@ Important notes:
 ## Core Pages
 
 - [Home](https://codescan.dev/): What the audit agent does, features, pricing, and FAQ.
-- [How it works](https://codescan.dev/pyscn-bot/how-it-works): The agent loop, the analyzers it uses, and how code is handled.
+- [How it works](https://codescan.dev/pyscn-bot/how-it-works): The steps of an audit, what is measured for each language, and how code is handled.
 - [Service Privacy Policy](https://codescan.dev/pyscn-bot/privacy): How the GitHub App handles code and account data.
 - [Website Privacy Policy](https://codescan.dev/privacy): What information the website processes.
 - [Terms of Service](https://codescan.dev/terms): Terms covering the website; the software is MIT licensed separately.
@@ -30,6 +31,7 @@ Important notes:
 - Complexity: cyclomatic complexity per function, ranked so the worst offenders surface first.
 - Dependencies: circular imports, unstable module dependencies, and module community structure.
 - Class design: CBO coupling and LCOM cohesion.
+- Security, on every audit and for every language: credentials committed to the repository (reported by file and line; the secret itself is never recorded) and dependencies with known critical or high-severity vulnerabilities, read from manifests and lockfiles. For Python, insecure code patterns as well.
 
 ## Using The Engine From Your Own Agent
 

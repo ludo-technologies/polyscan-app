@@ -219,141 +219,6 @@
 			"message": "服务器出现问题。请几分钟后再次打开该链接。"
 		}
 	},
-	"tech": {
-		"agent": {
-			"flow": {
-				"result": {
-					"desc": "validate_and_process()复杂度18，且和admin.py有重复代码。把共同逻辑移到utils/validation.py。",
-					"title": "生成审查评论"
-				},
-				"step1": {
-					"result": "utils.py有一个复杂度18的函数",
-					"thought": "先检查一下复杂度",
-					"tool": "pyscn complexity ./src"
-				},
-				"step2": {
-					"result": "validate_and_process()有80行",
-					"thought": "复杂度很高。看看代码",
-					"tool": "read_file(\"src/utils.py\")"
-				},
-				"step3": {
-					"result": "admin.py里也有同样的代码（87%匹配）",
-					"thought": "看起来有重复逻辑。检查一下",
-					"tool": "pyscn clones ./src"
-				},
-				"step4": {
-					"thought": "找到问题了。写建议"
-				},
-				"title": "示例：分析一个复杂函数"
-			},
-			"logic": {
-				"p1": "AI代理不会只做一次分析。它查看结果，思考还有什么可能出错，然后继续调查。",
-				"p2": "就像人类代码审查者一样，它阅读代码，在发现问题时深入挖掘。",
-				"title": "为什么这样做？"
-			},
-			"p1": "与简单的LLM包装器不同，Polyscan的AI代理会<strong>先思考再行动</strong>。它查看结果，判断接下来要调查什么，然后调用合适的工具。就像人类审查者一样。",
-			"subtitle": "根据结果判断下一步使用哪个工具",
-			"title": "AI代理分析代码的流程",
-			"tools": {
-				"architecture": {
-					"desc": "可视化模块依赖关系，检测循环导入",
-					"name": "架构"
-				},
-				"clones": {
-					"desc": "检测复制粘贴的代码块",
-					"name": "代码克隆"
-				},
-				"complexity": {
-					"desc": "测量函数的圈复杂度",
-					"name": "复杂度"
-				},
-				"coupling": {
-					"desc": "分析模块间的依赖关系",
-					"name": "耦合度"
-				},
-				"deadcode": {
-					"desc": "发现未使用的函数、变量、导入",
-					"name": "死代码"
-				},
-				"title": "静态分析工具"
-			}
-		},
-		"backToHome": "返回 Polyscan",
-		"cta": {
-			"button": "免费安装",
-			"p1": "安装 Polyscan 并创建 PR。在第一次审查中体验不同。",
-			"title": "在你的仓库试试"
-		},
-		"example": {
-			"body": "<code>validate_and_process()</code> 的圈复杂度为 <strong>18</strong>（阈值：15）。复杂的函数更难测试，更容易出 bug。",
-			"heading": "高复杂度函数",
-			"label": "Polyscan 在你的 PR 上的评论",
-			"suggestion": "拆分为 <code>validate_schema()</code>、<code>validate_constraints()</code> 和 <code>process_validated()</code>。",
-			"title": "审查示例"
-		},
-		"example2": {
-			"body": "<code>user.py</code> 第45-62行和 <code>admin.py</code> 第23-40行包含几乎相同的代码（<strong>87%匹配</strong>）。",
-			"heading": "同样的代码出现在两处",
-			"suggestion": "把共同的逻辑移到 <code>utils/validation.py</code>。这样就不用修复同一个bug两次了。"
-		},
-		"features": {
-			"audit": {
-				"badge": "每周至每日",
-				"desc": "每周扫描整个仓库。识别复杂度热点、死代码、重复和架构问题。创建带有健康评分和优先建议的GitHub Issue。",
-				"title": "代码审计"
-			},
-			"review": {
-				"badge": "变更时",
-				"desc": "自动审查Pull Request。在合并前捕获新代码中的问题。用实时反馈补充每周审计。",
-				"title": "PR代码审查"
-			}
-		},
-		"languages": {
-			"item1": {
-				"desc": "Python 的可变默认参数和循环导入；TypeScript 的不安全 any 和未使用的导出",
-				"title": "语言特有问题"
-			},
-			"item2": {
-				"desc": "基于AST的解析精准追踪变量作用域和函数调用",
-				"title": "精准分析"
-			},
-			"item3": {
-				"desc": "不是「看起来复杂」，而是「复杂度18」。可以行动的数字",
-				"title": "具体数字"
-			},
-			"p1": "Polyscan 为每种语言使用专用静态分析引擎——Python 用 <strong>pyscn</strong>，JavaScript/TypeScript、Go、Rust 和 C++ 用 <strong>polyscan</strong>。它们解析AST来深入理解你的代码——不只是模式匹配。复杂度和重复代码覆盖所有语言；死代码、依赖关系和类设计分析目前支持 Python 和 JavaScript/TypeScript。",
-			"title": "为每种语言打造的专用分析器"
-		},
-		"problem": {
-			"p1": "Copilot和Claude等AI工具正在生成比以往更多的代码。开发速度在加快，但<strong>谁在守护你的代码库？</strong>",
-			"p2": "技术债务在悄悄积累。复杂函数、死代码、重复逻辑在PR审查中漏掉，随着时间慢慢堆积。",
-			"p3": "你需要一个<strong>自主维护</strong>代码的系统。不只是审查PR，而是持续监控整个代码库。",
-			"title": "AI编程时代的代码质量"
-		},
-		"security": {
-			"item1": {
-				"desc": "你的代码由运行在我们的本地部署环境中的本地大语言模型进行分析，不会发送到外部生成式 AI API。",
-				"title": "在本地部署环境中处理"
-			},
-			"item2": {
-				"desc": "我们不存储你的代码。审查生成并发布到 GitHub 后，代码就会被丢弃。",
-				"title": "不会存储"
-			},
-			"item3": {
-				"desc": "Polyscan 只请求必要的权限：读取代码、写入 PR 评论、为审计报告创建 Issue。",
-				"title": "GitHub 权限"
-			},
-			"link": "阅读完整隐私政策",
-			"p1": "我们理解安全顾虑。以下是你的代码会如何被处理：",
-			"title": "你的代码是安全的"
-		},
-		"solution": {
-			"p1": "Polyscan不会等待Pull Request。它按计划<strong>主动扫描整个代码库</strong>，发现架构问题，在问题变严重之前报告。",
-			"title": "Polyscan：自主代码维护"
-		},
-		"subtitle": "静态分析与AI代理相结合，提供值得信赖的精准审查",
-		"title": "Polyscan 工作原理"
-	},
 	"trial": {
 		"badge": "14天免费试用",
 		"hero": "免费安装"
@@ -615,5 +480,72 @@
 		"howItWorks": "详细了解工作原理",
 		"docs": "文档",
 		"source": "源代码"
+	},
+	"how": {
+		"title": "Polyscan 的工作原理",
+		"subtitle": "从安装到报告送达，中间发生了什么。",
+		"flow": {
+			"title": "一次审计的流程",
+			"steps": [
+				{
+					"title": "获取代码",
+					"body": "从 GitHub 获取目标仓库的代码。审计按固定间隔运行（默认每周），自上次以来没有改动的仓库会被跳过。"
+				},
+				{
+					"title": "用分析工具测量",
+					"body": "开源分析引擎在整个仓库范围内测量逻辑的复杂程度、重复代码、未使用的代码以及模块之间的依赖关系。同样的代码，每次得到的数值都相同。"
+				},
+				{
+					"title": "扫描安全问题",
+					"body": "查找留在代码里的 API 密钥和密码，以及存在已知漏洞的依赖库。对 Python 还会检测容易被利用的写法。"
+				},
+				{
+					"title": "AI 阅读代码并筛选",
+					"body": "对于重要的检测结果，AI 会实际阅读相关代码，排除误报和有意的设计。留下的内容整理为最多 10 条改进建议，每条都附文件名和行号。"
+				},
+				{
+					"title": "在 GitHub Issue 中报告",
+					"body": "综合评分、各项分数、安全检测结果和改进建议汇总在一个 Issue 中。之后的审计会更新同一个 Issue，并以评论追加与上次相比的变化。"
+				}
+			]
+		},
+		"why": {
+			"title": "为什么把分析工具和 AI 结合起来",
+			"p1": "分析工具可以用相同的标准、不遗漏地测量整个仓库。但它无法判断检测到的内容是真正的问题，还是有意这样写的。数百条警告原样送达，最后就没有人看了。",
+			"p2": "只靠 AI，虽然能读代码并做判断，但每次查看的范围和标准都不一样。Polyscan 把工作分开：测量交给分析工具，判断交给 AI。AI 以测量结果为起点阅读代码，所以每条改进建议都附有作为依据的文件和行号。",
+			"note": "安全检测结果按扫描结果原样列出。AI 筛选的对象是代码质量方面的检测结果。"
+		},
+		"coverage": {
+			"title": "各语言可测量的内容",
+			"language": "语言",
+			"quality": "代码质量",
+			"security": "安全",
+			"rows": [
+				{
+					"language": "Python",
+					"quality": "复杂度、重复、未使用的代码、依赖关系、模块设计",
+					"security": "凭证、漏洞依赖库、容易被利用的写法"
+				},
+				{
+					"language": "JavaScript / TypeScript",
+					"quality": "复杂度、重复、未使用的代码、依赖关系、模块设计",
+					"security": "凭证、漏洞依赖库"
+				},
+				{
+					"language": "Go / Rust / C++",
+					"quality": "复杂度、重复",
+					"security": "凭证、漏洞依赖库"
+				}
+			],
+			"note": "未测量的项目不计入评分，也不会被当作“没有问题”。"
+		},
+		"pr": {
+			"title": "Pull Request 审查（可选）",
+			"body": "在设置中开启后，Polyscan 会分析 Pull Request 改动的部分，并在合并前就变复杂的地方和重复代码发表评论。定期审计看的是整个代码库，而这里是在新问题进入时当场提醒。"
+		},
+		"config": {
+			"title": "设置只需一个文件",
+			"body": "不放任何文件时按默认设置运行。需要修改时，在仓库中添加 .github/polyscan.yml，可以指定报告语言、审计的目录、审计间隔和 Pull Request 审查。"
+		}
 	}
 }
