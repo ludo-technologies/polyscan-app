@@ -61,7 +61,7 @@ export default async function PostPage({ params }: Props) {
 					href="/blog"
 					className="mb-8 inline-flex text-sm font-medium text-[var(--brand-blue)] transition-colors hover:text-[var(--brand-blue-hover)]"
 				>
-					← All posts
+					All posts
 				</Link>
 
 				<article lang={post.lang}>
@@ -73,20 +73,18 @@ export default async function PostPage({ params }: Props) {
 							{post.tags.map((tag) => (
 								<span
 									key={tag}
-									className="border border-[var(--border-subtle)] px-1.5 py-0.5 font-medium"
+									className="rounded border border-[var(--border-subtle)] px-1.5 py-0.5 font-medium"
 								>
 									{tag}
 								</span>
 							))}
 							{post.draft && (
-								<span className="border border-[var(--color-error)] px-1.5 py-0.5 font-medium text-[var(--color-error)]">
+								<span className="rounded border border-[var(--color-error)] px-1.5 py-0.5 font-medium text-[var(--color-error)]">
 									Draft
 								</span>
 							)}
 						</div>
-						<h1 className="mb-3 text-3xl font-black tracking-tight text-[var(--text-primary)] sm:text-4xl">
-							{post.title}
-						</h1>
+						<h1 className="page-title mb-3">{post.title}</h1>
 						{post.description && (
 							<p className="text-lg leading-relaxed text-[var(--text-secondary)]">
 								{post.description}

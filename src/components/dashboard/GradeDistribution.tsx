@@ -25,21 +25,21 @@ export default function GradeDistribution({
 					return (
 						<li key={grade} className="flex items-center gap-3">
 							<span
-								className="w-5 font-mono text-sm font-bold"
+								className="w-5 tabular-nums text-sm font-bold"
 								style={{ color }}
 							>
 								{grade}
 							</span>
-							<div className="h-4 flex-1 bg-[var(--bg-subtle)]">
+							<div className="h-3 flex-1 overflow-hidden rounded-full bg-[var(--bg-subtle)]">
 								<div
-									className="h-full rounded-r-[4px]"
+									className="h-full rounded-full"
 									style={{
 										width: `${total > 0 ? (count / total) * 100 : 0}%`,
 										backgroundColor: color,
 									}}
 								/>
 							</div>
-							<span className="w-8 text-right font-mono text-xs tabular-nums text-[var(--text-secondary)]">
+							<span className="w-8 text-right tabular-nums text-xs tabular-nums text-[var(--text-secondary)]">
 								{count}
 							</span>
 						</li>

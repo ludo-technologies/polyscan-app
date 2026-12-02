@@ -57,17 +57,17 @@ export default async function RepositoryPage({ params }: { params: Params }) {
 				href="/pyscn-bot/account"
 				className={`${textLinkClass} mb-8 inline-flex`}
 			>
-				← {t("backToDashboard")}
+				{t("backToDashboard")}
 			</Link>
 
 			<header className="mb-8">
 				<div className="flex items-center gap-4">
-					<h1 className="font-mono text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
+					<h1 className="tabular-nums text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
 						{report.repoName}
 					</h1>
 					<GradeBadge grade={report.grade} size="lg" />
 				</div>
-				<p className="mt-2 font-mono text-xs text-[var(--text-muted)]">
+				<p className="mt-2 tabular-nums text-xs text-[var(--text-muted)]">
 					{t("lastReport")}: {formatDate(report.periodEnd)}
 				</p>
 			</header>

@@ -27,7 +27,7 @@ function Notice({
 }) {
 	return (
 		<div
-			className={`border border-[var(--border-light)] border-l-2 bg-[var(--bg-card)] p-6 ${tone === "ok" ? "border-l-[var(--reading-ok)]" : "border-l-[var(--reading-over)]"}`}
+			className={`card border-l-4 p-6 ${tone === "ok" ? "border-l-[var(--reading-ok)]" : "border-l-[var(--reading-over)]"}`}
 		>
 			<h3 className="mb-2 font-semibold text-[var(--text-primary)]">{title}</h3>
 			<p className="text-sm text-[var(--text-light)]">{message}</p>
@@ -111,14 +111,14 @@ export default function SubscribeForm({
 							autoComplete="email"
 							placeholder="you@example.com"
 							maxLength={CONTACT_VALIDATION.EMAIL_MAX_LENGTH}
-							className="w-full border border-[var(--border-light)] bg-[var(--bg-card)] px-4 py-3 text-[var(--text-primary)] outline-none transition-colors focus:border-[var(--brand-blue)]"
+							className="field"
 						/>
 						<button
 							type="submit"
 							disabled={status === "submitting"}
-							className="inline-flex shrink-0 items-center justify-center border border-[var(--brand-blue)] bg-[var(--brand-blue)] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--brand-blue-hover)] disabled:cursor-not-allowed disabled:opacity-50"
+							className="lp-button shrink-0 disabled:cursor-not-allowed disabled:opacity-50"
 						>
-							{t("submit")} →
+							{t("submit")}
 						</button>
 					</form>
 				)

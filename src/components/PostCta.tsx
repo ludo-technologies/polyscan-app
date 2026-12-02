@@ -3,11 +3,8 @@ import { LINKS } from "@/lib/links";
 
 export default function PostCta() {
 	return (
-		<aside
-			aria-label="Try pyscn"
-			className="mt-14 border border-[var(--border-subtle)] bg-[var(--bg-card)] p-6 sm:p-8"
-		>
-			<p className="mb-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--text-muted)]">
+		<aside aria-label="Try pyscn" className="card mt-14 p-6 sm:p-8">
+			<p className="mb-2 text-xs font-medium text-[var(--text-muted)]">
 				Try it on your repository
 			</p>
 			<h2 className="mb-3 text-xl font-bold tracking-tight text-[var(--text-primary)]">
@@ -18,21 +15,21 @@ export default function PostCta() {
 				violations in Python. Run it once as a CLI, or install the GitHub App to
 				audit your repository on a schedule and report in a GitHub issue.
 			</p>
-			<pre className="mb-5 overflow-x-auto border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-4 py-3 font-mono text-sm text-[var(--text-primary)]">
+			<pre className="mb-5 overflow-x-auto rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-4 py-3 font-mono text-sm text-[var(--text-primary)]">
 				<code>uvx pyscn analyze .</code>
 			</pre>
 			<div className="flex flex-wrap gap-3">
 				<Link
 					href="/"
-					className="inline-flex min-h-11 items-center gap-2 bg-[var(--brand-blue)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--brand-blue-hover)]"
+					className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[var(--brand-blue)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--brand-blue-hover)]"
 				>
-					Install the GitHub App <span aria-hidden="true">&rarr;</span>
+					Install the GitHub App
 				</Link>
 				<a
 					href={LINKS.pyscn}
 					target="_blank"
 					rel="noopener noreferrer"
-					className="inline-flex min-h-11 items-center border border-[var(--border-subtle)] px-4 py-2 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--brand-blue)]"
+					className="inline-flex min-h-11 items-center rounded-lg border border-[var(--border-light)] px-4 py-2 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--brand-blue)]"
 				>
 					pyscn on GitHub
 				</a>

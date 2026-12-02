@@ -14,8 +14,8 @@ type FooterLink =
 	| { key: string; kind: "external"; href: string };
 
 const productLinks: FooterLink[] = [
-	{ key: "features", kind: "home", hash: "features" },
-	{ key: "agent", kind: "home", hash: "agent" },
+	{ key: "security", kind: "home", hash: "security" },
+	{ key: "quality", kind: "home", hash: "quality" },
 	{ key: "pricing", kind: "home", hash: "pricing" },
 	{ key: "faq", kind: "home", hash: "faq" },
 	{ key: "howItWorks", kind: "localized", href: "/pyscn-bot/how-it-works" },
@@ -39,8 +39,7 @@ const legalLinks: FooterLink[] = [
 const linkClass =
 	"text-[var(--text-secondary)] transition-colors hover:text-[var(--brand-blue)]";
 
-const headingClass =
-	"mb-4 font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--text-secondary)]";
+const headingClass = "mb-4 text-sm font-bold text-[var(--text-primary)]";
 
 export default async function Footer() {
 	const t = await getTranslations("siteFooter");

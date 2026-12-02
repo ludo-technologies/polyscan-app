@@ -6,10 +6,8 @@ import { CONTACT_VALIDATION } from "@/lib/pyscn-bot-contact";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
-const labelClass =
-	"mb-2 block font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--text-label)]";
-const fieldClass =
-	"w-full border border-[var(--border-light)] bg-[var(--bg-card)] px-4 py-3 text-[var(--text-primary)] outline-none transition-colors focus:border-[var(--brand-blue)]";
+const labelClass = "mb-2 block text-sm font-bold text-[var(--text-primary)]";
+const fieldClass = "field";
 
 export default function ContactForm() {
 	const t = useTranslations();
@@ -51,7 +49,7 @@ export default function ContactForm() {
 
 	if (status === "success") {
 		return (
-			<div className="border border-[var(--border-light)] border-l-2 border-l-[var(--reading-ok)] bg-[var(--bg-card)] p-6">
+			<div className="card border-l-4 border-l-[var(--reading-ok)] p-6">
 				<h2 className="mb-2 font-semibold text-[var(--text-primary)]">
 					{t("contact.success.title")}
 				</h2>
@@ -114,14 +112,14 @@ export default function ContactForm() {
 				<button
 					type="submit"
 					disabled={status === "submitting"}
-					className="inline-flex border border-[var(--brand-blue)] bg-[var(--brand-blue)] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--brand-blue-hover)] disabled:cursor-not-allowed disabled:opacity-50"
+					className="lp-button disabled:cursor-not-allowed disabled:opacity-50"
 				>
-					{t("contact.submit")} →
+					{t("contact.submit")}
 				</button>
 			</form>
 
 			{status === "error" && (
-				<div className="mt-8 border border-[var(--border-light)] border-l-2 border-l-[var(--reading-over)] bg-[var(--bg-card)] p-6">
+				<div className="card mt-8 border-l-4 border-l-[var(--reading-over)] p-6">
 					<h2 className="mb-2 font-semibold text-[var(--text-primary)]">
 						{t("contact.error.title")}
 					</h2>

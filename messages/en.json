@@ -1,27 +1,4 @@
 {
-	"agent": {
-		"eyebrow": "The audit agent",
-		"title": "Static analysis measures. The agent judges.",
-		"lede": "Static analysis is exhaustive, but it flags false positives and deliberate design choices just as mechanically as real problems. Polyscan treats that output as a starting point and checks it against the code, the way a human reviewer would.",
-		"steps": [
-			{
-				"id": "MEASURE",
-				"title": "Measure the whole repository",
-				"body": "Open-source analyzers — pyscn for Python, polyscan for JavaScript, TypeScript, Go, Rust, and C++ — measure complexity, duplication, dead code, dependencies, and class design across the entire repository, with the same yardstick on every run."
-			},
-			{
-				"id": "INVESTIGATE",
-				"title": "Read the code to verify",
-				"body": "The agent picks the findings that matter most and opens the functions and classes behind them, across files. It is designed to read every copy before recommending a merge, and to set aside findings the code itself explains or that follow the project's own design."
-			},
-			{
-				"id": "REPORT",
-				"title": "Narrow down what to fix",
-				"body": "What holds up against the code becomes at most ten recommendations, each naming the file, function, and line, written to a GitHub Issue in one of eight languages."
-			}
-		],
-		"link": "See how it works in detail"
-	},
 	"checkout": {
 		"success": {
 			"description": "Your subscription is active. Here is what your private repositories can do now.",
@@ -42,49 +19,6 @@
 			"title": "Payment Successful!"
 		}
 	},
-	"checks": {
-		"eyebrow": "Readings",
-		"title": "Start from measurements, not guesses.",
-		"lede": "Every investigation starts from these five structural readings, taken across the whole repository.",
-		"summaryLabel": "The whole picture",
-		"summaryBig1": "Structure.",
-		"summaryBig2": "Not just style.",
-		"summaryCta": "See the engine",
-		"items": [
-			{
-				"id": "DEAD",
-				"title": "Dead code",
-				"body": "Unreachable code you can safely delete, found by walking the control flow graph rather than guessing."
-			},
-			{
-				"id": "DUP",
-				"title": "Duplicate code",
-				"body": "Copy-pasted and structurally similar code worth merging — Type 1-4 clone detection via tree edit distance."
-			},
-			{
-				"id": "CC",
-				"title": "Complexity",
-				"body": "Functions that are hard to read and hard to test, ranked by cyclomatic complexity so you know where to start."
-			},
-			{
-				"id": "DEP",
-				"title": "Dependencies",
-				"body": "Circular imports and unstable module dependencies, plus the module communities your codebase actually forms."
-			},
-			{
-				"id": "CBO",
-				"title": "Class design",
-				"body": "Classes that do too much or depend on too much, measured with CBO coupling and LCOM cohesion."
-			}
-		]
-	},
-	"commandBlock": {
-		"terminal": "Terminal",
-		"copy": "Copy",
-		"copied": "Copied",
-		"copyAria": "Copy \"{command}\" to clipboard",
-		"copiedStatus": "Command copied to clipboard."
-	},
 	"contact": {
 		"description": "Have a question? We'd love to hear from you. Feel free to write in any language.",
 		"email": "Email",
@@ -101,99 +35,62 @@
 		"title": "Contact Us"
 	},
 	"cta": {
-		"eyebrow": "Install",
-		"title": "Put an auditor on your repository",
-		"description": "Just install it on GitHub. Every feature is free for public repositories, and the agent reports to a GitHub Issue every week.",
-		"button": "Start auditing free"
-	},
-	"diff": {
-		"eyebrow": "Checked against the code",
-		"title": "An audit you can act on, not a list of warnings",
-		"subtitle": "Static analyzers print hundreds of warnings and leave it to you to decide which ones are real. Polyscan takes on the first pass of that judgment.",
-		"traditional": {
-			"1": "Hundreds of warnings, listed as-is",
-			"2": "Can't tell false positives from deliberate design",
-			"3": "No sense of what to fix first",
-			"4": "Eventually nobody reads the output",
-			"_": "Static analysis alone"
-		},
-		"pyscnBot": {
-			"1": "The agent <strong>reads the actual code</strong> behind the important findings",
-			"2": "Weighs false positives and deliberate design against what the code says",
-			"3": "At most ten recommendations, with file, function, and line",
-			"4": "Updates the Issue every week and tracks what changed",
-			"_": "Polyscan"
-		}
-	},
-	"engine": {
-		"eyebrow": "Open source",
-		"title": "The engine is open source.",
-		"body": "The analyzers Polyscan uses are MIT licensed. Run them as a CLI on your own machine to see the same readings the agent starts from.",
-		"docs": "Read the docs",
-		"source": "View source"
+		"title": "Start with one repository and see the result.",
+		"description": "Installing means choosing repositories. Public repositories are free, and the first report usually arrives within minutes.",
+		"button": "Start a free audit"
 	},
 	"faq": {
-		"eyebrow": "FAQ",
-		"title": "Questions, answered",
+		"title": "Frequently asked questions",
 		"items": [
 			{
 				"q": "What is Polyscan?",
-				"a": "An AI agent that audits GitHub repositories on a schedule. It measures the whole repository with open-source static analyzers — pyscn for Python, polyscan for JavaScript, TypeScript, Go, Rust, and C++ — then reads the actual code behind the important findings and recommends what to fix first in a GitHub Issue."
+				"a": "A service that checks your GitHub repositories on a schedule. It finds security problems (credentials left in the code, vulnerable libraries) and structural problems that slow development down, and delivers a score and recommendations as a GitHub Issue."
 			},
 			{
-				"q": "How is this different from running a static analyzer myself?",
-				"a": "An analyzer outputs every finding, including false positives and deliberate design choices, and leaves the triage to you. Polyscan's agent does a first pass of that triage: it reads the code behind the important findings across the repository, sets aside what the code already explains, and narrows the rest down to at most ten recommendations with file, function, and line. The recommendations are an AI's judgment, so treat them as a prioritized starting point rather than a verdict."
+				"q": "Can I use it without technical expertise?",
+				"a": "Installing means choosing repositories; there is nothing to configure. The report opens with a grade from A to F and a score, so you can see the state of the code without reading it. Each recommendation names the file and line, so it can go straight to your engineering team."
 			},
 			{
-				"q": "How is this different from AI code review tools?",
-				"a": "Most AI reviewers look only at a pull request's diff. Polyscan measures the entire repository every week and investigates from those measurements, so its findings rest on numbers taken with the same yardstick each run rather than on impressions. PR review is available too, as an opt-in."
+				"q": "What does the security check cover?",
+				"a": "API keys and passwords written into the code, and libraries with known critical or high-severity vulnerabilities, in every supported language. For Python it also detects code patterns that are easy to exploit. This is automated scanning and does not guarantee the absence of vulnerabilities. Use it as a routine check, not as a replacement for a professional security assessment."
+			},
+			{
+				"q": "How far can I trust what the AI says?",
+				"a": "Code quality recommendations start from the analysis tools' measurements, and the AI reads the code in question before making them. They are still an AI's judgment, so treat them as a prioritized starting point rather than a verdict. Security findings are listed as the scanners reported them."
 			},
 			{
 				"q": "Where is my code processed?",
 				"a": "Your code is analyzed by a local LLM running in our on-premises environment and is never sent to external generative AI APIs. We do not store it: once the report is posted to GitHub, the code is discarded."
 			},
 			{
-				"q": "Which languages are supported?",
-				"a": "Python, JavaScript, TypeScript, Go, Rust, and C++. Complexity and duplicate code are measured for every language. Dead code, dependencies, and class design need the import graph and class model that only the Python and JavaScript/TypeScript backends build today, so those dimensions are left out of a Go, Rust, or C++ score rather than counted as clean."
+				"q": "Do we have to change how we work?",
+				"a": "No. There are no CI changes and no new tool to adopt; results arrive in the GitHub Issues your team already uses. Review of each pull request can be turned on in the settings."
+			},
+			{
+				"q": "Which languages does it support?",
+				"a": "Python, JavaScript, TypeScript, Go, Rust, C++ and Java. Complexity and duplicate code are measured for every language. Unused code is measured for Python, dependencies for Python, JavaScript/TypeScript, Go and Java, and the design of parts for every language except C++. An area that is not measured is left out of the score rather than counted as clean. Credentials and vulnerable libraries are checked in every language."
 			},
 			{
 				"q": "Is it open source?",
-				"a": "The analysis engine — pyscn, polyscan, and the shared core — is MIT licensed and free to run as a CLI. The GitHub App, which adds the agent and runs it for you, is free with every feature on public repositories; Pro covers private repositories."
+				"a": "The analysis engines (pyscn, polyscan, and the shared core) are MIT licensed and free to run as a CLI. The GitHub App, which adds the AI and runs the audits for you, is free with every feature on public repositories; private repositories use Pro."
 			}
 		]
 	},
 	"features": {
-		"eyebrow": "Features",
-		"audit": {
-			"description": "Measures complexity, duplication, dead code, and dependencies across the entire repository every week. The agent reads the code behind the findings, then reports what to fix and what changed in a GitHub Issue.",
-			"title": "A whole-repository audit every week"
-		},
 		"config": {
 			"comment": {
 				"audit": "Audit interval (default: weekly)",
 				"language": "Report language (default: en)",
 				"pr": "PR review (default: false; private repos need Pro)",
 				"target": "Target directories (default: all)"
-			},
-			"description": "Customize Polyscan behavior with a simple YAML file. No complex setup required.",
-			"option1": "Report language: en, ja, zh, ko, es, fr, de, pt",
-			"option2": "Target directories to analyze",
-			"option3": "Audit interval: daily, weekly, monthly (daily on private repos: Pro)",
-			"option4": "PR review: pr_review: true (off by default; private repos: Pro)",
-			"title": "Simple YAML Configuration"
-		},
-		"pr": {
-			"description": "Analyzes changed code and flags new complexity or duplication before merge, complementing weekly measurement with real-time feedback.",
-			"title": "Catch new decay before merge"
-		},
-		"title": "Keep watch over your codebase"
+			}
+		}
 	},
 	"hero": {
-		"eyebrow": "GitHub App · Free for public repos",
-		"title": "Your whole repo,",
-		"titleHighlight": "audited every week.",
-		"description": "Reviewing one pull request at a time can't show how the codebase as a whole is decaying. Open-source static analysis finds candidate problems across your repository, and an AI agent <strong>reads the actual code to check the important ones</strong>. The places it recommends fixing first arrive as a GitHub Issue, ten at most.",
-		"freeNote": "Every feature is free on public repositories. No card required. Pro brings the same to private repositories."
+		"title": ["An AI audit of your code's quality and security, every week."],
+		"description": "Connect GitHub and the AI examines your whole repository. It finds API keys and passwords left in the code, libraries with known vulnerabilities, and code that will slow development down, then sends a report with a score out of 100 and what to fix first.",
+		"freeNote": "Every feature is free on public repositories. No credit card required.",
+		"secondary": "See how it works"
 	},
 	"installed": {
 		"audit": {
@@ -219,34 +116,31 @@
 		},
 		"title": "Thank you for installing the Polyscan App."
 	},
-	"languageStrip": {
-		"label": "Your stack, covered"
-	},
 	"legal": {
 		"backToHome": "Back to Home",
 		"lastUpdated": "Last updated"
 	},
 	"meta": {
-		"title": "Polyscan — Your whole codebase, audited every week",
-		"description": "Polyscan audits your whole GitHub repository every week. Open-source static analysis finds candidate problems, an AI agent reads the actual code to check the important ones, and up to ten recommendations arrive as a GitHub Issue.",
-		"ogDescription": "Static analysis finds candidate problems across the whole repository, an AI agent checks the important ones against the code, and up to ten recommendations arrive as a GitHub Issue every week.",
-		"softwareDescription": "AI audit agent for GitHub repositories. It runs open-source static analyzers for Python, JavaScript/TypeScript, Go, Rust, and C++ across the whole repository, reads the code behind the important findings to check them, and files up to ten prioritized recommendations as a GitHub Issue."
+		"title": "Polyscan — An AI audit of code quality and security, every week",
+		"description": "Polyscan is an AI that checks your GitHub repositories every week. It finds credentials left in the code, vulnerable libraries and code that slows development down, and delivers a score and prioritized recommendations as a GitHub Issue.",
+		"ogDescription": "Connect GitHub. Polyscan finds security problems and code that slows development down, and reports a score and recommendations every week.",
+		"softwareDescription": "An AI that checks GitHub repositories on a schedule. It detects credentials left in the code, vulnerable dependencies, and problems with complexity, duplication, dead code and dependencies, reads the actual code to check the important findings, and reports a score and up to ten prioritized recommendations as a GitHub Issue."
 	},
 	"nav": {
 		"contact": "Contact",
-		"features": "Features",
 		"howItWorks": "How it works",
 		"mypage": "My Account",
 		"pricing": "Pricing",
 		"blog": "Blog",
-		"docs": "Docs"
+		"docs": "Docs",
+		"security": "Security",
+		"quality": "Code quality"
 	},
 	"pricing": {
-		"eyebrow": "Pricing",
 		"free": {
 			"_": "Free",
 			"cta": "Get Started Free",
-			"feature1": "Unlimited public repositories, every feature",
+			"feature1": "Unlimited public repositories, every feature (security check included)",
 			"feature2": "PR review and daily audits on public repos",
 			"feature3": "Up to 2 private repos with weekly audits"
 		},
@@ -264,7 +158,20 @@
 			"unit": "/month"
 		},
 		"subtitle": "Every feature on every public repository, at no cost. Pay only for private repositories.",
-		"title": "Free for open source"
+		"title": "Free for public repositories. Ready for organizations.",
+		"enterprise": {
+			"_": "Enterprise",
+			"price": "Contact us",
+			"features": [
+				"Everything in Pro",
+				"Up to 100 private repositories",
+				"Executive summary: top risks, what to act on first, and the 30-day trend",
+				"On-time rate against due dates, and what is overdue",
+				"PDF export of the summary"
+			],
+			"cta": "Contact us",
+			"note": "For now, the executive summary and the dashboard cover repositories owned by the GitHub account you sign in with. Repositories owned by an organization are not supported yet."
+		}
 	},
 	"setup": {
 		"backToHome": "Back to Home",
@@ -285,15 +192,15 @@
 		"product": "Product",
 		"pyscnOnGitHub": "pyscn on GitHub",
 		"resources": "Resources",
-		"tagline": "The AI agent that audits your codebase, every week.",
+		"tagline": "The AI that checks your code's quality and security, every week.",
 		"terms": "Terms of Service",
-		"features": "Features",
-		"agent": "Audit agent",
 		"pricing": "Pricing",
 		"howItWorks": "How it works",
 		"contactForm": "Contact form",
 		"sitePrivacy": "Website Privacy",
-		"siteTerms": "Website Terms"
+		"siteTerms": "Website Terms",
+		"security": "Security check",
+		"quality": "Code quality"
 	},
 	"siteHeader": {
 		"close": "Close",
@@ -325,141 +232,6 @@
 			"message": "Something went wrong on our side. Please open the link again in a few minutes."
 		}
 	},
-	"tech": {
-		"agent": {
-			"flow": {
-				"result": {
-					"desc": "validate_and_process() has complexity 18 and duplicates code in admin.py. Extract shared logic to utils/validation.py.",
-					"title": "Review comment generated"
-				},
-				"step1": {
-					"result": "utils.py has a function with complexity 18",
-					"thought": "Let me check the complexity first",
-					"tool": "pyscn complexity ./src"
-				},
-				"step2": {
-					"result": "validate_and_process() is 80 lines long",
-					"thought": "Complexity is high. Let me read the code",
-					"tool": "read_file(\"src/utils.py\")"
-				},
-				"step3": {
-					"result": "Same code exists in admin.py (87% match)",
-					"thought": "This looks like duplicated logic. Let me check",
-					"tool": "pyscn clones ./src"
-				},
-				"step4": {
-					"thought": "Found the issues. Time to write suggestions"
-				},
-				"title": "Example: Analyzing a complex function"
-			},
-			"logic": {
-				"p1": "The AI agent doesn't stop at one analysis. It looks at results, thinks about what else might be wrong, and keeps investigating.",
-				"p2": "Just like a human code reviewer, it reads code and digs deeper when something looks off.",
-				"title": "Why this approach?"
-			},
-			"p1": "Unlike simple LLM wrappers, Polyscan's AI agent <strong>thinks before acting</strong>. It examines results, decides what to investigate next, and calls the right tool—just like a human reviewer.",
-			"subtitle": "Deciding which tool to use next based on results",
-			"title": "How the AI Agent Analyzes Code",
-			"tools": {
-				"architecture": {
-					"desc": "Visualizes module dependencies and detects circular imports",
-					"name": "Architecture"
-				},
-				"clones": {
-					"desc": "Detects copy-pasted code blocks",
-					"name": "Code Clones"
-				},
-				"complexity": {
-					"desc": "Measures cyclomatic complexity of functions",
-					"name": "Complexity"
-				},
-				"coupling": {
-					"desc": "Analyzes dependencies between modules",
-					"name": "Coupling"
-				},
-				"deadcode": {
-					"desc": "Finds unused functions, variables, imports",
-					"name": "Dead Code"
-				},
-				"title": "Static Analysis Tools"
-			}
-		},
-		"backToHome": "Back to Polyscan",
-		"cta": {
-			"button": "Install Free",
-			"p1": "Install Polyscan and create a PR. See the difference in your first review.",
-			"title": "Try It on Your Repository"
-		},
-		"example": {
-			"body": "<code>validate_and_process()</code> has cyclomatic complexity of <strong>18</strong> (threshold: 15). Complex functions are harder to test and more prone to bugs.",
-			"heading": "High Complexity Function",
-			"label": "Polyscan comment on your PR",
-			"suggestion": "Split into <code>validate_schema()</code>, <code>validate_constraints()</code>, and <code>process_validated()</code>.",
-			"title": "Example Reviews"
-		},
-		"example2": {
-			"body": "Lines 45-62 in <code>user.py</code> and lines 23-40 in <code>admin.py</code> contain nearly identical code (<strong>87% match</strong>).",
-			"heading": "Same code in two places",
-			"suggestion": "Move the shared logic to <code>utils/validation.py</code>. You won't have to fix the same bug twice."
-		},
-		"features": {
-			"audit": {
-				"badge": "Weekly to Daily",
-				"desc": "Scans your entire repository weekly. Identifies complexity hotspots, dead code, duplications, and architectural issues. Creates a GitHub Issue with health score and prioritized recommendations.",
-				"title": "Code Audit"
-			},
-			"review": {
-				"badge": "On Changes",
-				"desc": "Automatically reviews pull requests. Catches problems in new code before they're merged. Complements the weekly audit with real-time feedback.",
-				"title": "PR Code Review"
-			}
-		},
-		"languages": {
-			"item1": {
-				"desc": "Mutable default arguments and circular imports in Python; unsafe any and unused exports in TypeScript",
-				"title": "Language-specific issues"
-			},
-			"item2": {
-				"desc": "AST-based parsing tracks variable scope and function calls precisely",
-				"title": "Accurate analysis"
-			},
-			"item3": {
-				"desc": "\"Complexity 18\" instead of \"looks complex\". Numbers you can act on",
-				"title": "Concrete metrics"
-			},
-			"p1": "Polyscan uses dedicated static analysis engines — <strong>pyscn</strong> for Python and <strong>polyscan</strong> for JavaScript/TypeScript, Go, Rust, and C++. They parse the AST to understand your code deeply—not just pattern matching. Complexity and duplicate code cover every language; dead code, dependency, and class design analysis are available for Python and JavaScript/TypeScript today.",
-			"title": "Built on dedicated analyzers per language"
-		},
-		"problem": {
-			"p1": "AI tools like Copilot and Claude are generating more code than ever. Developers are shipping faster, but <strong>who's watching the codebase?</strong>",
-			"p2": "Technical debt accumulates silently. Complex functions, dead code, and duplicated logic slip through PR reviews and pile up over time.",
-			"p3": "You need a system that <strong>autonomously maintains</strong> your code. Not just reviewing PRs, but continuously monitoring your entire codebase.",
-			"title": "Code Quality in the AI Coding Era"
-		},
-		"security": {
-			"item1": {
-				"desc": "Your code is analyzed by a local LLM running in our on-premises environment. It is not sent to external generative AI APIs.",
-				"title": "Processed on premises"
-			},
-			"item2": {
-				"desc": "We don't store your code. Once the review is generated and posted to GitHub, the code is discarded.",
-				"title": "Not Stored"
-			},
-			"item3": {
-				"desc": "Polyscan only requests permissions it needs: read code, write PR comments, create issues for audit reports.",
-				"title": "GitHub Permissions"
-			},
-			"link": "Read our full Privacy Policy",
-			"p1": "We understand security concerns. Here's exactly what happens to your code:",
-			"title": "Your Code is Safe"
-		},
-		"solution": {
-			"p1": "Polyscan doesn't wait for pull requests. It <strong>proactively scans your entire codebase</strong> on a schedule, finds architectural issues, and reports them before they become critical.",
-			"title": "Polyscan: Autonomous Code Maintenance"
-		},
-		"subtitle": "Static analysis meets AI agent. Accurate reviews you can trust.",
-		"title": "How Polyscan Works"
-	},
 	"trial": {
 		"badge": "14-Day Free Trial",
 		"hero": "Install Free"
@@ -472,12 +244,12 @@
 		"repositories": "Repositories",
 		"repositoriesSubtitle": "Open a repository to see its metrics and recommendations.",
 		"healthScoreTrend": "Health score trend",
-		"metrics": "Metrics",
+		"metrics": "Scores by area",
 		"lastReport": "Last report",
 		"health": "Health",
 		"security": "Security",
 		"complexity": "Complexity",
-		"deadCode": "Dead code",
+		"deadCode": "Unused code",
 		"duplication": "Duplication",
 		"coupling": "Coupling",
 		"dependency": "Dependency",
@@ -499,7 +271,7 @@
 		"high": "High",
 		"medium": "Medium",
 		"low": "Low",
-		"actionQueue": "Action queue",
+		"actionQueue": "What needs action",
 		"noRisks": "No actionable risks detected in the latest report.",
 		"openItems": "{count} open items",
 		"status": "Status",
@@ -563,6 +335,241 @@
 				"title": "Immediate action required",
 				"detail": "Critical issues detected. See priority actions below."
 			}
+		}
+	},
+	"report": {
+		"caption": "What a report looks like (simplified)",
+		"title": "Weekly report",
+		"grade": "Overall grade",
+		"delta": "Down 3 points since last time",
+		"security": "Security",
+		"securityCount": "2 to fix",
+		"findings": [
+			{
+				"level": "Critical",
+				"text": "An API key is written in the code",
+				"where": "config/settings.py, line 36"
+			},
+			{
+				"level": "High",
+				"text": "A library with a known vulnerability is in use",
+				"where": "django 2.2.1"
+			}
+		],
+		"advice": "AI recommendations, in priority order",
+		"adviceItems": [
+			{
+				"text": "The order-handling function does three jobs at once. Splitting it makes it easier to test.",
+				"where": "api/handlers.py"
+			},
+			{
+				"text": "The same input check is copied in two places. It can be one.",
+				"where": "services/user.py and 1 more"
+			}
+		],
+		"dismissedLabel": "Set aside",
+		"dismissed": "A function flagged as unused turned out, on reading the code, to be a deliberate plugin hook.",
+		"bars": ["Security", "Complexity", "Duplication", "Unused code"],
+		"trend": "Last 8 audits"
+	},
+	"outcomes": {
+		"title": "Know the state of your code without reading it.",
+		"items": [
+			{
+				"title": "A grade from A to F and a score out of 100",
+				"body": "One number for the state of the repository, with separate scores for security, complexity, duplication and more."
+			},
+			{
+				"title": "What changed since last time",
+				"body": "Each audit records how the score moved, what was resolved and what is new, so you can tell whether things are improving."
+			},
+			{
+				"title": "What to fix first",
+				"body": "Prioritized recommendations from the AI, each with the file and line. They can go to your engineering team as they are."
+			}
+		],
+		"resolved": "3 resolved",
+		"added": "5 new"
+	},
+	"security": {
+		"title": "Security problems, checked on every run.",
+		"lede": "The problems that lead to leaks and break-ins tend to sit in the code unnoticed. Polyscan scans the whole repository on every audit and lists what it finds in the report, with a severity for each.",
+		"items": [
+			{
+				"title": "Credentials left in the code",
+				"scope": "All languages",
+				"body": "Looks for API keys and passwords written into the code. Each one is reported by file and line; the secret itself is never recorded."
+			},
+			{
+				"title": "Vulnerable third-party libraries",
+				"scope": "All languages",
+				"body": "Checks the libraries you depend on against published critical and high-severity vulnerabilities. Issues in the same library are grouped, so it is clear what to update."
+			},
+			{
+				"title": "Code that is easy to exploit",
+				"scope": "Python",
+				"body": "Detects patterns attackers look for, such as weak cryptography and unsafe command execution."
+			}
+		],
+		"note": "This is automated scanning. It does not guarantee the absence of vulnerabilities and does not replace a professional security assessment."
+	},
+	"quality": {
+		"title": "Put a number on why development feels slow.",
+		"lede": "New features take longer than they should. A fix breaks something elsewhere. The cause is often the structure of the code. Polyscan measures these five things across the whole repository.",
+		"termLabel": "What engineers call it",
+		"items": [
+			{
+				"title": "Logic that is too complicated",
+				"body": "Heavily branching logic takes longer to read and to test, and bugs slip in more easily.",
+				"term": "Complexity"
+			},
+			{
+				"title": "Copied code",
+				"body": "When the same logic lives in several places, every fix has to be made in all of them, and a missed copy becomes a defect.",
+				"term": "Duplicate code"
+			},
+			{
+				"title": "Code nobody uses",
+				"body": "Code that never runs is still code people have to read, which slows down investigation and handover.",
+				"term": "Dead code"
+			},
+			{
+				"title": "Tangled parts",
+				"body": "When parts depend on each other in a loop, a change in one place spreads to places you did not expect.",
+				"term": "Circular dependencies"
+			},
+			{
+				"title": "Parts that do too much",
+				"body": "When one part takes on many jobs, the effect of a change is hard to predict and only the people who know it well dare touch it.",
+				"term": "Coupling and cohesion"
+			}
+		],
+		"filter": {
+			"title": "Not a pile of warnings. Ten recommendations at most.",
+			"body": "Analysis tools produce hundreds of warnings, including false alarms and deliberate design choices. The AI reads the actual code behind the important ones and keeps only what is worth fixing, up to ten, each with the file and line.",
+			"before": "142 findings from the analysis tools",
+			"after": "6 recommendations from the AI",
+			"example": "Example figures"
+		},
+		"coverageNote": "What can be measured depends on the language.",
+		"coverageLink": "See what is measured for each language"
+	},
+	"steps": {
+		"title": "All it takes to start is the install.",
+		"items": [
+			{
+				"title": "Install on GitHub",
+				"body": "Choose the repositories. No configuration file and no CI changes are needed."
+			},
+			{
+				"title": "The AI examines the whole repository",
+				"body": "The first audit starts right after the install and usually finishes in minutes."
+			},
+			{
+				"title": "The report arrives on GitHub",
+				"body": "Results arrive as a GitHub Issue. Each week after that, if the code has changed, Polyscan runs again and adds what changed since last time."
+			}
+		]
+	},
+	"trust": {
+		"title": "Why you can trust it with your code.",
+		"items": [
+			{
+				"title": "Not sent to outside AI services",
+				"body": "Your code is analyzed by AI running on servers we operate ourselves. It is not sent to external generative AI services."
+			},
+			{
+				"title": "Not stored",
+				"body": "Once the report is posted to GitHub, the code we fetched is discarded."
+			},
+			{
+				"title": "Only the permissions it needs",
+				"body": "Polyscan asks to read code, comment on pull requests, and create the Issue that holds the report. Nothing else."
+			},
+			{
+				"title": "The analysis engine is public",
+				"body": "The engine behind the audit is open source under the MIT license, so anyone can see what is measured and how."
+			}
+		],
+		"link": "Read the privacy policy"
+	},
+	"engineers": {
+		"title": "For engineers",
+		"body": "Polyscan supports Python, JavaScript, TypeScript, Go, Rust, C++ and Java. Frequency, target directories, report language and pull request review are set in .github/polyscan.yml. The analysis engine also runs locally as a CLI.",
+		"howItWorks": "How it works in detail",
+		"docs": "Documentation",
+		"source": "Source code"
+	},
+	"how": {
+		"title": "How Polyscan works",
+		"subtitle": "What happens between the install and the report.",
+		"flow": {
+			"title": "What an audit does",
+			"steps": [
+				{
+					"title": "Fetch the code",
+					"body": "Polyscan fetches the repository from GitHub. Audits run on a schedule (weekly by default) and skip repositories that have not changed since the last one."
+				},
+				{
+					"title": "Measure with analysis tools",
+					"body": "Open source analysis engines measure complexity, duplicated code, unused code and the dependencies between parts, across the whole repository. The same code always produces the same numbers."
+				},
+				{
+					"title": "Scan for security problems",
+					"body": "It looks for API keys and passwords left in the code, and for libraries with known vulnerabilities. For Python it also detects code patterns that are easy to exploit."
+				},
+				{
+					"title": "The AI reads the code and narrows it down",
+					"body": "For the important findings, the AI reads the code in question and drops false alarms and deliberate design choices. What remains becomes up to ten recommendations, each with the file and line."
+				},
+				{
+					"title": "Report in a GitHub Issue",
+					"body": "The overall score, the score for each area, the security findings and the recommendations go into a single Issue. Later audits update that Issue and add a comment with what changed since last time."
+				}
+			]
+		},
+		"why": {
+			"title": "Why analysis tools and AI together",
+			"p1": "Analysis tools cover the whole repository, by the same standard every time. What they cannot do is tell whether a finding is a real problem or something written that way on purpose. When hundreds of warnings arrive unfiltered, people stop reading them.",
+			"p2": "An AI on its own can read code and judge it, but what it looks at and how it judges change from run to run. Polyscan splits the work: tools measure, the AI judges. Because the AI starts from the measurements and then reads the code, every recommendation comes with the file and line it rests on.",
+			"note": "Security findings are listed as the scanners reported them. The AI narrows down the code quality findings."
+		},
+		"coverage": {
+			"title": "What is measured for each language",
+			"language": "Language",
+			"quality": "Code quality",
+			"security": "Security",
+			"rows": [
+				{
+					"language": "Python",
+					"quality": "Complexity, duplication, unused code, dependencies, design of parts",
+					"security": "Credentials, vulnerable libraries, exploitable code patterns"
+				},
+				{
+					"language": "JavaScript / TypeScript / Go / Java",
+					"quality": "Complexity, duplication, dependencies, design of parts",
+					"security": "Credentials, vulnerable libraries"
+				},
+				{
+					"language": "Rust",
+					"quality": "Complexity, duplication, design of parts",
+					"security": "Credentials, vulnerable libraries"
+				},
+				{
+					"language": "C++",
+					"quality": "Complexity, duplication",
+					"security": "Credentials, vulnerable libraries"
+				}
+			],
+			"note": "An area that is not measured is left out of the score. It is never counted as clean."
+		},
+		"pr": {
+			"title": "Pull request review (optional)",
+			"body": "When turned on, Polyscan analyzes what a pull request changed and comments on problems such as logic that has become too complicated, before the merge. The scheduled audit looks at the whole codebase; this catches new problems as they come in. Duplicated code and security problems are found by the scheduled audit, which sees the whole repository."
+		},
+		"config": {
+			"title": "One file for settings",
+			"body": "With no file, Polyscan runs on its defaults. To change them, add .github/polyscan.yml to the repository. It sets the report language, the directories to audit, the audit interval and pull request review."
 		}
 	}
 }

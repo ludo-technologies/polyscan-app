@@ -30,7 +30,6 @@ export default async function ContactPage() {
 			<div className="mx-auto max-w-xl px-4 sm:px-6">
 				<SubpageHeader
 					backLabel={t("legal.backToHome")}
-					eyebrow="Contact"
 					title={t("contact.title")}
 					lede={t("contact.description")}
 				/>

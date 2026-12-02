@@ -60,7 +60,7 @@ export default function TrendChart({
 							y={y(tick) + 3}
 							textAnchor="end"
 							fontSize={10}
-							fontFamily="var(--font-mono), monospace"
+							fontFamily="inherit"
 							fill="var(--text-muted)"
 						>
 							{tick}
@@ -101,7 +101,7 @@ export default function TrendChart({
 							y={coords[last][1] + 4}
 							fontSize={11}
 							fontWeight={600}
-							fontFamily="var(--font-mono), monospace"
+							fontFamily="inherit"
 							fill="var(--text-primary)"
 						>
 							{points[last].value}
@@ -127,7 +127,7 @@ export default function TrendChart({
 						y={HEIGHT - 8}
 						textAnchor={points.length > 1 ? "start" : "middle"}
 						fontSize={10}
-						fontFamily="var(--font-mono), monospace"
+						fontFamily="inherit"
 						fill="var(--text-muted)"
 					>
 						{points[0].date}
@@ -139,7 +139,7 @@ export default function TrendChart({
 						y={HEIGHT - 8}
 						textAnchor="end"
 						fontSize={10}
-						fontFamily="var(--font-mono), monospace"
+						fontFamily="inherit"
 						fill="var(--text-muted)"
 					>
 						{points[last].date}

@@ -561,7 +561,6 @@ export default async function PrivacyPage({
 			<div className="mx-auto max-w-3xl px-4 sm:px-6">
 				<SubpageHeader
 					backLabel={t("legal.backToHome")}
-					eyebrow="Legal"
 					title={t("siteFooter.privacy")}
 					lede={
 						<span className="font-mono text-sm text-[var(--text-muted)]">
