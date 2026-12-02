@@ -68,7 +68,7 @@
 			},
 			{
 				"q": "Which languages does it support?",
-				"a": "Python, JavaScript, TypeScript, Go, Rust, and C++. Complexity and duplicate code are measured for every language. Dead code, dependencies, and class design need the import graph and class model that only the Python and JavaScript/TypeScript backends build today, so for Go, Rust, and C++ they are left out of the score rather than counted as clean. Credentials and vulnerable libraries are checked in every language."
+				"a": "Python, JavaScript, TypeScript, Go, Rust, C++ and Java. Complexity and duplicate code are measured for every language. Unused code is measured for Python and JavaScript/TypeScript, dependencies for Python, JavaScript/TypeScript, Go and Java, and the design of parts for every language except C++. An area that is not measured is left out of the score rather than counted as clean. Credentials and vulnerable libraries are checked in every language."
 			},
 			{
 				"q": "Is it open source?",
@@ -158,7 +158,19 @@
 			"unit": "/month"
 		},
 		"subtitle": "Every feature on every public repository, at no cost. Pay only for private repositories.",
-		"title": "Free for public repositories"
+		"title": "Free for public repositories. Ready for organizations.",
+		"enterprise": {
+			"_": "Enterprise",
+			"price": "Contact us",
+			"features": [
+				"Everything in Pro",
+				"Up to 100 private repositories",
+				"Executive summary: top risks, what to act on first, and the 30-day trend",
+				"On-time rate against due dates, and what is overdue",
+				"PDF export of the summary"
+			],
+			"cta": "Contact us"
+		}
 	},
 	"setup": {
 		"backToHome": "Back to Home",
@@ -355,7 +367,9 @@
 			}
 		],
 		"dismissedLabel": "Set aside",
-		"dismissed": "A function flagged as unused turned out, on reading the code, to be a deliberate plugin hook."
+		"dismissed": "A function flagged as unused turned out, on reading the code, to be a deliberate plugin hook.",
+		"bars": ["Security", "Complexity", "Duplication", "Unused code"],
+		"trend": "Last 8 audits"
 	},
 	"outcomes": {
 		"title": "Know the state of your code without reading it.",
@@ -372,7 +386,9 @@
 				"title": "What to fix first",
 				"body": "Prioritized recommendations from the AI, each with the file and line. They can go to your engineering team as they are."
 			}
-		]
+		],
+		"resolved": "3 resolved",
+		"added": "5 new"
 	},
 	"security": {
 		"title": "Security problems, checked on every run.",
@@ -476,7 +492,7 @@
 	},
 	"engineers": {
 		"title": "For engineers",
-		"body": "Polyscan supports Python, JavaScript, TypeScript, Go, Rust and C++. Frequency, target directories, report language and pull request review are set in .github/polyscan.yml. The analysis engine also runs locally as a CLI.",
+		"body": "Polyscan supports Python, JavaScript, TypeScript, Go, Rust, C++ and Java. Frequency, target directories, report language and pull request review are set in .github/polyscan.yml. The analysis engine also runs locally as a CLI.",
 		"howItWorks": "How it works in detail",
 		"docs": "Documentation",
 		"source": "Source code"
@@ -532,7 +548,17 @@
 					"security": "Credentials, vulnerable libraries"
 				},
 				{
-					"language": "Go / Rust / C++",
+					"language": "Go / Java",
+					"quality": "Complexity, duplication, dependencies, design of parts",
+					"security": "Credentials, vulnerable libraries"
+				},
+				{
+					"language": "Rust",
+					"quality": "Complexity, duplication, design of parts",
+					"security": "Credentials, vulnerable libraries"
+				},
+				{
+					"language": "C++",
 					"quality": "Complexity, duplication",
 					"security": "Credentials, vulnerable libraries"
 				}

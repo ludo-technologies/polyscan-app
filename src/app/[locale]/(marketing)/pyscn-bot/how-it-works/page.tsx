@@ -8,7 +8,7 @@ import { localizedAlternates } from "@/lib/localized-metadata";
 type Item = { title: string; body: string };
 type CoverageRow = { language: string; quality: string; security: string };
 
-const proseClass = "max-w-[44em] leading-[1.9] text-[var(--text-secondary)]";
+const proseClass = "max-w-[44em] leading-[1.9] text-[var(--lp-body)]";
 const cellClass = "px-4 py-4 align-top leading-relaxed";
 
 export async function generateMetadata({
@@ -37,14 +37,14 @@ export default async function HowItWorksPage() {
 
 	return (
 		<main className="lp">
-			<section className="lp-hero">
+			<section className="lp-ink">
 				<div className="lp-wrap pt-14 pb-12 sm:pt-20 sm:pb-16">
 					<h1 className="lp-h1">{t("how.title")}</h1>
 					<p className="lp-lede">{t("how.subtitle")}</p>
 				</div>
 			</section>
 
-			<div className="lp-wrap space-y-20 pb-24 sm:space-y-28">
+			<div className="lp-wrap space-y-20 pt-16 pb-24 sm:space-y-28 sm:pt-24">
 				<section aria-labelledby="flow-title">
 					<h2 id="flow-title" className="lp-h2">
 						{t("how.flow.title")}
@@ -55,11 +55,11 @@ export default async function HowItWorksPage() {
 								key={step.title}
 								className="grid gap-x-8 gap-y-2 border-b border-[var(--lp-rule)] py-7 md:grid-cols-[4rem_16rem_1fr] md:items-baseline"
 							>
-								<span className="text-4xl font-black leading-none text-[var(--brand-blue)]">
+								<span className="text-4xl font-bold leading-none text-[var(--brand-blue)]">
 									{i + 1}
 								</span>
 								<h3 className="text-lg font-bold leading-snug">{step.title}</h3>
-								<p className="leading-[1.85] text-[var(--text-secondary)]">
+								<p className="leading-[1.85] text-[var(--lp-body)]">
 									{step.body}
 								</p>
 							</li>
@@ -111,10 +111,10 @@ export default async function HowItWorksPage() {
 										>
 											{row.language}
 										</th>
-										<td className={`${cellClass} text-[var(--text-secondary)]`}>
+										<td className={`${cellClass} text-[var(--lp-body)]`}>
 											{row.quality}
 										</td>
-										<td className={`${cellClass} text-[var(--text-secondary)]`}>
+										<td className={`${cellClass} text-[var(--lp-body)]`}>
 											{row.security}
 										</td>
 									</tr>
@@ -122,7 +122,7 @@ export default async function HowItWorksPage() {
 							</tbody>
 						</table>
 					</div>
-					<p className="mt-5 text-sm text-[var(--text-secondary)]">
+					<p className="mt-5 text-sm text-[var(--lp-body)]">
 						{t("how.coverage.note")}
 					</p>
 				</section>
@@ -168,7 +168,7 @@ export default async function HowItWorksPage() {
 								className="border-t border-[var(--lp-ink)] pt-5"
 							>
 								<h3 className="text-lg font-bold leading-snug">{item.title}</h3>
-								<p className="mt-2 leading-[1.85] text-[var(--text-secondary)]">
+								<p className="mt-2 leading-[1.85] text-[var(--lp-body)]">
 									{item.body}
 								</p>
 							</div>
@@ -182,18 +182,13 @@ export default async function HowItWorksPage() {
 				</section>
 			</div>
 
-			<section className="bg-[var(--brand-blue)] py-16 text-white sm:py-20">
+			<section className="lp-ink py-16 sm:py-24">
 				<div className="lp-wrap flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
 					<div>
 						<h2 className="lp-h2">{t("cta.title")}</h2>
-						<p className="mt-4 max-w-[40em] leading-[1.85] text-white/85">
-							{t("cta.description")}
-						</p>
+						<p className="lp-lede">{t("cta.description")}</p>
 					</div>
-					<a
-						href={LINKS.appInstall}
-						className="lp-button shrink-0 !bg-white !text-[var(--brand-blue)] hover:!bg-[var(--lp-wash)]"
-					>
+					<a href={LINKS.appInstall} className="lp-button shrink-0">
 						{t("cta.button")}
 					</a>
 				</div>

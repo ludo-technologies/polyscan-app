@@ -17,8 +17,16 @@ type QualityItem = Item & { term: string };
 const SIEVE_CELLS = 142;
 const SIEVE_KEPT = new Set([9, 31, 58, 77, 102, 126]);
 
+/* Line icons for the three security checks, in the order of the copy: a
+   key, a package, a code bracket with a warning stroke. */
+const SECURITY_ICONS = [
+	"M14.5 9.5a4 4 0 1 0-3.6 3.98L9 15.5H7v2H5v2H2.5v-2.6l5.6-5.6A4 4 0 0 0 14.5 9.5Zm2-2h.01",
+	"M12 3 3.5 7.5v9L12 21l8.5-4.5v-9L12 3Zm0 9L3.5 7.5M12 12l8.5-4.5M12 12v9",
+	"m8 8-4 4 4 4m8-8 4 4-4 4M13.5 5l-3 14",
+];
+
 const itemTitleClass = "text-lg font-bold leading-snug";
-const itemBodyClass = "mt-2 leading-[1.85] text-[var(--text-secondary)]";
+const itemBodyClass = "lp-body mt-2";
 
 export async function generateMetadata({
 	params,
@@ -51,6 +59,7 @@ export default async function Home() {
 	const steps = t.raw("steps.items") as Item[];
 	const trustItems = t.raw("trust.items") as Item[];
 	const faqs = t.raw("faq.items") as FaqItem[];
+	const enterpriseFeatures = t.raw("pricing.enterprise.features") as string[];
 
 	const faqJsonLd = JSON.stringify({
 		"@context": "https://schema.org",
@@ -115,8 +124,8 @@ export default async function Home() {
 				dangerouslySetInnerHTML={{ __html: faqJsonLd }}
 			/>
 
-			<section className="lp-hero">
-				<div className="lp-wrap grid items-center gap-12 pt-14 pb-16 sm:pt-20 sm:pb-24 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+			<section className="lp-ink">
+				<div className="lp-wrap grid items-center gap-14 pt-14 pb-20 sm:pt-20 sm:pb-24 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
 					<div className="min-w-0">
 						<h1 className="lp-h1">
 							{heroTitle.map((phrase) => (
@@ -132,7 +141,7 @@ export default async function Home() {
 								{t("hero.secondary")}
 							</Link>
 						</div>
-						<p className="mt-5 text-sm text-[var(--text-secondary)]">
+						<p className="mt-5 text-sm text-[var(--lp-on-ink)]">
 							{t("hero.freeNote")}
 						</p>
 					</div>
@@ -147,13 +156,62 @@ export default async function Home() {
 					<h2 id="outcomes-title" className="lp-h2">
 						{t("outcomes.title")}
 					</h2>
-					<div className="mt-12 grid gap-10 md:grid-cols-3 md:gap-0 md:divide-x md:divide-[var(--lp-rule)]">
-						{outcomes.map((item) => (
-							<div
-								key={item.title}
-								className="md:px-8 md:first:pl-0 md:last:pr-0"
-							>
-								<h3 className={itemTitleClass}>{item.title}</h3>
+					<div className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
+						{outcomes.map((item, i) => (
+							<div key={item.title}>
+								<div className="lp-vignette" aria-hidden="true">
+									{i === 0 && (
+										<div className="flex gap-2">
+											{["A", "B", "C", "D", "F"].map((grade) => (
+												<span
+													key={grade}
+													className={`grid size-11 place-items-center rounded-lg text-lg font-bold ${
+														grade === "B"
+															? "bg-[var(--brand-blue)] text-white shadow-[0_8px_16px_-8px_#0f62fe]"
+															: "bg-white text-[var(--text-dimmed)]"
+													}`}
+												>
+													{grade}
+												</span>
+											))}
+										</div>
+									)}
+									{i === 1 && (
+										<div className="flex items-center gap-5">
+											<span className="text-3xl font-bold tabular-nums">
+												<span className="text-[var(--text-dimmed)]">74</span>
+												<span className="mx-2 text-xl text-[var(--text-dimmed)]">
+													▸
+												</span>
+												71
+											</span>
+											<span className="space-y-1.5 text-sm font-bold">
+												<span className="block rounded-md bg-white px-2.5 py-1 text-[var(--reading-ok)]">
+													{t("outcomes.resolved")}
+												</span>
+												<span className="block rounded-md bg-white px-2.5 py-1 text-[var(--lp-amber)]">
+													{t("outcomes.added")}
+												</span>
+											</span>
+										</div>
+									)}
+									{i === 2 && (
+										<div className="w-48 space-y-2">
+											{[100, 78, 56].map((width, rank) => (
+												<div key={width} className="flex items-center gap-2.5">
+													<span className="grid size-6 shrink-0 place-items-center rounded-full bg-[var(--lp-ink)] text-xs font-bold text-white">
+														{rank + 1}
+													</span>
+													<span
+														className="h-3 rounded-full bg-white"
+														style={{ width: `${width}%` }}
+													/>
+												</div>
+											))}
+										</div>
+									)}
+								</div>
+								<h3 className={`${itemTitleClass} mt-6`}>{item.title}</h3>
 								<p className={itemBodyClass}>{item.body}</p>
 							</div>
 						))}
@@ -164,9 +222,9 @@ export default async function Home() {
 			<section
 				id="security"
 				aria-labelledby="security-title"
-				className="lp-security lp-section scroll-mt-16"
+				className="lp-section scroll-mt-16 bg-[var(--lp-wash)]"
 			>
-				<div className="lp-wrap grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+				<div className="lp-wrap grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
 					<div>
 						<h2 id="security-title" className="lp-h2">
 							{t("security.title")}
@@ -174,24 +232,35 @@ export default async function Home() {
 						<p className="lp-lede">{t("security.lede")}</p>
 					</div>
 					<div>
-						<ul className="divide-y divide-white/20 border-y border-white/20">
-							{securityItems.map((item) => (
-								<li key={item.title} className="py-7">
-									<div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-										<h3 className="text-xl font-bold leading-snug">
-											{item.title}
-										</h3>
-										<span className="lp-scope text-[#c4cfdf]">
-											{item.scope}
-										</span>
+						<ul className="space-y-4">
+							{securityItems.map((item, i) => (
+								<li key={item.title} className="lp-card flex gap-5 p-6 sm:p-7">
+									<span className="lp-icon" aria-hidden="true">
+										<svg
+											aria-hidden="true"
+											width="24"
+											height="24"
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											strokeWidth="1.6"
+											strokeLinecap="round"
+											strokeLinejoin="round"
+										>
+											<path d={SECURITY_ICONS[i]} />
+										</svg>
+									</span>
+									<div className="min-w-0">
+										<div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+											<h3 className={itemTitleClass}>{item.title}</h3>
+											<span className="lp-scope">{item.scope}</span>
+										</div>
+										<p className={itemBodyClass}>{item.body}</p>
 									</div>
-									<p className="mt-3 leading-[1.85] text-[#c4cfdf]">
-										{item.body}
-									</p>
 								</li>
 							))}
 						</ul>
-						<p className="mt-5 text-sm leading-relaxed text-[#9fb0c8]">
+						<p className="mt-5 text-sm leading-relaxed text-[var(--text-muted)]">
 							{t("security.note")}
 						</p>
 					</div>
@@ -220,7 +289,7 @@ export default async function Home() {
 									className="grid gap-x-8 gap-y-2 py-6 md:grid-cols-[15rem_1fr_10rem] md:items-baseline"
 								>
 									<h3 className={itemTitleClass}>{item.title}</h3>
-									<p className="leading-[1.85] text-[var(--text-secondary)]">
+									<p className="leading-[1.85] text-[var(--lp-body)]">
 										{item.body}
 									</p>
 									<p className="text-sm text-[var(--text-muted)] md:text-right">
@@ -236,7 +305,7 @@ export default async function Home() {
 
 					<div className="mt-14 grid items-center gap-10 rounded-2xl bg-[var(--lp-wash)] p-7 sm:p-10 lg:grid-cols-2 lg:gap-16">
 						<div>
-							<h3 className="text-2xl font-black leading-snug">
+							<h3 className="text-2xl font-bold leading-snug">
 								{t("quality.filter.title")}
 							</h3>
 							<p className={itemBodyClass}>{t("quality.filter.body")}</p>
@@ -252,7 +321,7 @@ export default async function Home() {
 								))}
 							</div>
 							<figcaption className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-1 text-sm">
-								<span className="text-[var(--text-secondary)]">
+								<span className="text-[var(--lp-body)]">
 									{t("quality.filter.before")}
 								</span>
 								<span className="font-bold text-[var(--brand-blue)]">
@@ -278,7 +347,7 @@ export default async function Home() {
 					<ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-12">
 						{steps.map((step, i) => (
 							<li key={step.title}>
-								<span className="block border-b-2 border-[var(--lp-ink)] pb-3 text-5xl font-black leading-none text-[var(--brand-blue)]">
+								<span className="block border-b-2 border-[var(--lp-ink)] pb-3 text-5xl font-bold leading-none text-[var(--brand-blue)]">
 									{i + 1}
 								</span>
 								<h3 className={`${itemTitleClass} mt-5`}>{step.title}</h3>
@@ -326,18 +395,18 @@ export default async function Home() {
 						{t("pricing.title")}
 					</h2>
 					<p className="lp-lede">{t("pricing.subtitle")}</p>
-					<div className="mt-12 grid max-w-4xl gap-6 md:grid-cols-2">
-						<div className="flex flex-col rounded-2xl border border-[var(--lp-rule)] p-7 sm:p-9">
+					<div className="mt-12 grid gap-6 lg:grid-cols-3">
+						<div className="lp-card flex flex-col p-7 sm:p-8">
 							<h3 className="text-lg font-bold">{t("pricing.free._")}</h3>
-							<p className="mt-3 flex items-baseline gap-1.5">
-								<span className="text-5xl font-black">$0</span>
+							<p className="mt-4 flex h-14 items-baseline gap-1.5">
+								<span className="text-5xl font-bold">$0</span>
 								<span className="text-[var(--text-muted)]">
 									{t("pricing.pro.unit")}
 								</span>
 							</p>
-							<ul className="mt-7 mb-9 flex-grow space-y-3 border-t border-[var(--lp-rule)] pt-7">
+							<ul className="mt-6 mb-9 flex-grow space-y-3 border-t border-[var(--lp-rule)] pt-7">
 								{(["feature1", "feature2", "feature3"] as const).map((f) => (
-									<li key={f} className="leading-relaxed">
+									<li key={f} className="lp-check">
 										{t(`pricing.free.${f}`)}
 									</li>
 								))}
@@ -349,26 +418,26 @@ export default async function Home() {
 							/>
 						</div>
 
-						<div className="flex flex-col rounded-2xl border-2 border-[var(--lp-ink)] p-7 sm:p-9">
+						<div className="lp-card flex flex-col !border-[var(--lp-ink)] p-7 shadow-[0_24px_48px_-28px_#0a173080] sm:p-8">
 							<div className="flex items-baseline justify-between gap-3">
 								<h3 className="text-lg font-bold">{t("pricing.pro._")}</h3>
-								<span className="text-sm font-bold text-[var(--brand-blue)]">
+								<span className="rounded-full bg-[var(--brand-blue-light)] px-3 py-1 text-xs font-bold text-[var(--brand-blue-active)]">
 									{t("trial.badge")}
 								</span>
 							</div>
-							<p className="mt-3 flex items-baseline gap-1.5">
-								<span className="text-5xl font-black">
+							<p className="mt-4 flex h-14 items-baseline gap-1.5">
+								<span className="text-5xl font-bold">
 									{t("pricing.pro.price")}
 								</span>
 								<span className="text-[var(--text-muted)]">
 									{t("pricing.pro.unit")}
 								</span>
 							</p>
-							<ul className="mt-7 mb-9 flex-grow space-y-3 border-t border-[var(--lp-rule)] pt-7">
+							<ul className="mt-6 mb-9 flex-grow space-y-3 border-t border-[var(--lp-rule)] pt-7">
 								{(
 									["feature1", "feature2", "feature3", "feature4"] as const
 								).map((f) => (
-									<li key={f} className="leading-relaxed">
+									<li key={f} className="lp-check">
 										{t(`pricing.pro.${f}`)}
 									</li>
 								))}
@@ -384,6 +453,26 @@ export default async function Home() {
 								</p>
 							)}
 						</div>
+
+						<div className="lp-card flex flex-col p-7 sm:p-8">
+							<h3 className="text-lg font-bold">{t("pricing.enterprise._")}</h3>
+							<p className="mt-4 flex h-14 items-center text-3xl font-bold">
+								{t("pricing.enterprise.price")}
+							</p>
+							<ul className="mt-6 mb-9 flex-grow space-y-3 border-t border-[var(--lp-rule)] pt-7">
+								{enterpriseFeatures.map((feature) => (
+									<li key={feature} className="lp-check">
+										{feature}
+									</li>
+								))}
+							</ul>
+							<Link
+								href="/pyscn-bot/contact"
+								className="lp-button lp-button-quiet"
+							>
+								{t("pricing.enterprise.cta")}
+							</Link>
+						</div>
 					</div>
 				</div>
 			</section>
@@ -393,11 +482,11 @@ export default async function Home() {
 				className="border-y border-[var(--lp-rule)] py-12"
 			>
 				<div className="lp-wrap grid gap-6 md:grid-cols-[15rem_1fr] md:gap-8">
-					<h2 id="engineers-title" className="text-xl font-black">
+					<h2 id="engineers-title" className="text-xl font-bold">
 						{t("engineers.title")}
 					</h2>
 					<div>
-						<p className="max-w-[44em] leading-[1.85] text-[var(--text-secondary)]">
+						<p className="max-w-[44em] leading-[1.85] text-[var(--lp-body)]">
 							{t("engineers.body")}
 						</p>
 						<p className="mt-5 flex flex-wrap gap-x-8 gap-y-3">
@@ -438,7 +527,7 @@ export default async function Home() {
 						{faqs.map(({ q, a }) => (
 							<details key={q}>
 								<summary>{q}</summary>
-								<p className="max-w-[44em] pb-6 leading-[1.85] text-[var(--text-secondary)]">
+								<p className="max-w-[44em] pb-6 leading-[1.85] text-[var(--lp-body)]">
 									{a}
 								</p>
 							</details>
@@ -447,18 +536,16 @@ export default async function Home() {
 				</div>
 			</section>
 
-			<section className="bg-[var(--brand-blue)] py-16 text-white sm:py-20">
+			<section className="lp-ink py-16 sm:py-24">
 				<div className="lp-wrap flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
 					<div>
 						<h2 className="lp-h2">{t("cta.title")}</h2>
-						<p className="mt-4 max-w-[40em] leading-[1.85] text-white/85">
-							{t("cta.description")}
-						</p>
+						<p className="lp-lede">{t("cta.description")}</p>
 					</div>
 					<Cta
 						label={t("cta.button")}
 						plan="free"
-						className="lp-button shrink-0 !bg-white !text-[var(--brand-blue)] hover:!bg-[var(--lp-wash)]"
+						className="lp-button shrink-0"
 					/>
 				</div>
 			</section>

@@ -68,7 +68,7 @@
 			},
 			{
 				"q": "支持哪些语言?",
-				"a": "支持 Python、JavaScript、TypeScript、Go、Rust 和 C++。复杂度和重复代码对所有语言都会测量。死代码、依赖关系和类设计需要导入图和类模型，目前只有 Python 和 JavaScript/TypeScript 后端会构建，因此对 Go、Rust 和 C++ 不计入评分，也不视为没有问题。凭证和漏洞依赖库的检查适用于所有语言。"
+				"a": "支持 Python、JavaScript、TypeScript、Go、Rust、C++ 和 Java。复杂度和重复代码对所有语言都会测量。未使用的代码针对 Python 和 JavaScript/TypeScript，依赖关系针对 Python、JavaScript/TypeScript、Go 和 Java，模块设计针对 C++ 以外的语言。未测量的项目不计入评分，也不视为没有问题。凭证和漏洞依赖库的检查适用于所有语言。"
 			},
 			{
 				"q": "是开源的吗?",
@@ -158,7 +158,19 @@
 			"unit": "/月"
 		},
 		"subtitle": "所有公开仓库免费使用全部功能，只为私有仓库付费",
-		"title": "公开仓库免费"
+		"title": "公开仓库免费，也适合组织采用。",
+		"enterprise": {
+			"_": "Enterprise",
+			"price": "联系我们",
+			"features": [
+				"Pro 的全部功能",
+				"最多 100 个私有仓库",
+				"面向管理层的摘要（主要风险、应优先处理的事项、30 天的变化）",
+				"处理期限的达成率，以及已逾期的事项",
+				"摘要可导出为 PDF"
+			],
+			"cta": "联系我们"
+		}
 	},
 	"setup": {
 		"backToHome": "返回首页",
@@ -355,7 +367,9 @@
 			}
 		],
 		"dismissedLabel": "已排除",
-		"dismissed": "被检测为“未使用”的函数，在阅读代码后判断为面向插件的有意设计。"
+		"dismissed": "被检测为“未使用”的函数，在阅读代码后判断为面向插件的有意设计。",
+		"bars": ["安全", "复杂度", "重复", "未使用的代码"],
+		"trend": "最近 8 次的变化"
 	},
 	"outcomes": {
 		"title": "不读代码，也能掌握状况。",
@@ -372,7 +386,9 @@
 				"title": "修复的先后顺序",
 				"body": "AI 按优先级给出改进建议，并附上对应的文件和行号，可以直接交给开发团队。"
 			}
-		]
+		],
+		"resolved": "已解决 3 项",
+		"added": "新增 5 项"
 	},
 	"security": {
 		"title": "安全问题，每次审计都查。",
@@ -476,7 +492,7 @@
 	},
 	"engineers": {
 		"title": "写给工程师",
-		"body": "支持 Python、JavaScript、TypeScript、Go、Rust 和 C++。审计频率、目标目录、报告语言和 Pull Request 审查都可以在 .github/polyscan.yml 中设置。分析引擎也可以作为 CLI 在本地运行。",
+		"body": "支持 Python、JavaScript、TypeScript、Go、Rust、C++ 和 Java。审计频率、目标目录、报告语言和 Pull Request 审查都可以在 .github/polyscan.yml 中设置。分析引擎也可以作为 CLI 在本地运行。",
 		"howItWorks": "详细了解工作原理",
 		"docs": "文档",
 		"source": "源代码"
@@ -532,7 +548,17 @@
 					"security": "凭证、漏洞依赖库"
 				},
 				{
-					"language": "Go / Rust / C++",
+					"language": "Go / Java",
+					"quality": "复杂度、重复、依赖关系、模块设计",
+					"security": "凭证、漏洞依赖库"
+				},
+				{
+					"language": "Rust",
+					"quality": "复杂度、重复、模块设计",
+					"security": "凭证、漏洞依赖库"
+				},
+				{
+					"language": "C++",
 					"quality": "复杂度、重复",
 					"security": "凭证、漏洞依赖库"
 				}

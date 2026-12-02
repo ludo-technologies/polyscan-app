@@ -1,4 +1,4 @@
-import { Archivo, JetBrains_Mono, Zen_Kaku_Gothic_New } from "next/font/google";
+import { Archivo, JetBrains_Mono, Noto_Sans_JP } from "next/font/google";
 
 export const archivo = Archivo({
 	variable: "--font-archivo",
@@ -13,8 +13,7 @@ export const jetbrains = JetBrains_Mono({
 
 /* Japanese text only: Archivo has no kana or kanji. Google serves it in
    unicode-range slices, so there is nothing useful to preload. */
-export const zenKaku = Zen_Kaku_Gothic_New({
-	variable: "--font-zen-kaku",
-	weight: ["400", "500", "700", "900"],
+export const notoJp = Noto_Sans_JP({
+	variable: "--font-noto-jp",
 	preload: false,
 });

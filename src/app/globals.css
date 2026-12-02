@@ -3,7 +3,7 @@
 
 @theme inline {
 	/* The Japanese face is only loaded under /ja. */
-	--font-sans: var(--font-archivo), var(--font-zen-kaku, sans-serif);
+	--font-sans: var(--font-archivo), var(--font-noto-jp, sans-serif);
 	--font-mono: var(--font-jetbrains);
 }
 
@@ -233,12 +233,15 @@ body {
 	text-decoration: underline;
 }
 
-/* Landing page. It reads as the report it sells: plain paper, ink, and color
-   only where a reading needs it. */
+/* Landing page. It reads as the report it sells: ink, paper, and color only
+   where a reading needs it. Blue is for actions and emphasis, never a fill. */
 .lp {
-	--lp-ink: #0a1a33;
-	--lp-wash: #f3f6fa;
-	--lp-rule: #dde3ec;
+	--lp-ink: #0a1730;
+	--lp-ink-soft: #14264a;
+	--lp-body: #3d4859;
+	--lp-wash: #f4f6fa;
+	--lp-rule: #e1e6ee;
+	--lp-on-ink: #b9c5d9;
 	--lp-amber: #b45309;
 	background: #fff;
 	color: var(--lp-ink);
@@ -269,23 +272,8 @@ body {
 
 @media (min-width: 768px) {
 	.lp-section {
-		padding-block: 6.5rem;
+		padding-block: 7rem;
 	}
-}
-
-.lp-h1 {
-	font-size: clamp(2rem, 1.1rem + 3.4vw, 3.5rem);
-	font-weight: 900;
-	line-height: 1.22;
-	letter-spacing: -0.01em;
-}
-
-.lp-h2 {
-	max-width: 22em;
-	font-size: clamp(1.625rem, 1.2rem + 1.6vw, 2.5rem);
-	font-weight: 900;
-	line-height: 1.3;
-	letter-spacing: -0.01em;
 }
 
 /* Japanese headings break between phrases where the browser can tell. */
@@ -297,12 +285,32 @@ body {
 	text-wrap: balance;
 }
 
+.lp-h1 {
+	font-size: clamp(2.125rem, 1.2rem + 3.3vw, 3.625rem);
+	font-weight: 700;
+	line-height: 1.24;
+	letter-spacing: -0.02em;
+}
+
+.lp-h2 {
+	max-width: 22em;
+	font-size: clamp(1.625rem, 1.25rem + 1.4vw, 2.375rem);
+	font-weight: 700;
+	line-height: 1.35;
+	letter-spacing: -0.015em;
+}
+
 .lp-lede {
 	max-width: 40em;
 	margin-top: 1.25rem;
 	font-size: 1.0625rem;
 	line-height: 1.9;
-	color: var(--text-secondary);
+	color: var(--lp-body);
+}
+
+.lp-body {
+	line-height: 1.85;
+	color: var(--lp-body);
 }
 
 .lp-button {
@@ -310,12 +318,15 @@ body {
 	min-height: 3.25rem;
 	align-items: center;
 	justify-content: center;
-	border-radius: 8px;
+	border-radius: 10px;
 	background: var(--brand-blue);
 	padding: 0 1.75rem;
 	font-size: 1rem;
 	font-weight: 700;
 	color: #fff;
+	box-shadow:
+		inset 0 1px 0 #ffffff33,
+		0 8px 20px -8px #0f62fe99;
 	transition: background 150ms;
 }
 
@@ -324,9 +335,10 @@ body {
 }
 
 .lp-button-quiet {
-	border: 1px solid var(--lp-ink);
+	border: 1px solid #c3ccd9;
 	background: #fff;
 	color: var(--lp-ink);
+	box-shadow: none;
 }
 
 .lp-button-quiet:hover {
@@ -345,37 +357,35 @@ body {
 	color: var(--brand-blue-hover);
 }
 
-.lp-hero {
-	background: linear-gradient(var(--lp-wash), #fff);
+/* Ink surfaces: the hero and the closing band. */
+.lp-ink {
+	background:
+		radial-gradient(60rem 36rem at 85% 0%, #1c3a78 0%, transparent 60%),
+		var(--lp-ink);
+	color: #fff;
+}
+
+.lp-ink .lp-lede {
+	color: var(--lp-on-ink);
+}
+
+.lp-ink .lp-link {
+	color: #fff;
 }
 
 /* The sample report: the one loud element on the page. */
 .lp-report {
-	border: 1px solid var(--lp-rule);
-	border-radius: 14px;
+	border-radius: 16px;
 	background: #fff;
+	color: var(--lp-ink);
 	box-shadow:
-		0 1px 2px #0a1a330a,
-		0 30px 60px -30px #0a1a3340;
+		0 0 0 1px #ffffff1f,
+		0 40px 80px -30px #000000b3;
 	overflow: hidden;
 }
 
 .lp-report > * + * {
 	border-top: 1px solid var(--lp-rule);
-}
-
-.lp-grade {
-	display: grid;
-	width: 4.5rem;
-	height: 4.5rem;
-	flex-shrink: 0;
-	place-items: center;
-	border-radius: 12px;
-	background: var(--brand-blue);
-	font-size: 2.75rem;
-	font-weight: 900;
-	line-height: 1;
-	color: #fff;
 }
 
 .lp-level {
@@ -387,7 +397,6 @@ body {
 	font-weight: 700;
 	line-height: 1.3;
 	text-align: center;
-	color: #fff;
 }
 
 .lp-where {
@@ -396,23 +405,42 @@ body {
 	color: var(--text-muted);
 }
 
-/* Security: the one inverted band, so the new pillar cannot be scrolled past. */
-.lp-security {
+/* Small figure above an outcome: a card on the wash. */
+.lp-vignette {
+	display: flex;
+	height: 8.5rem;
+	align-items: center;
+	justify-content: center;
+	border-radius: 14px;
+	background: var(--lp-wash);
+}
+
+.lp-card {
+	border: 1px solid var(--lp-rule);
+	border-radius: 16px;
+	background: #fff;
+	box-shadow: 0 1px 2px #0a17300a;
+}
+
+.lp-icon {
+	display: grid;
+	width: 3rem;
+	height: 3rem;
+	flex-shrink: 0;
+	place-items: center;
+	border-radius: 12px;
 	background: var(--lp-ink);
 	color: #fff;
 }
 
-.lp-security .lp-lede {
-	color: #c4cfdf;
-}
-
 .lp-scope {
-	border: 1px solid currentcolor;
-	border-radius: 4px;
-	padding: 0.1rem 0.5rem;
+	border-radius: 999px;
+	background: var(--lp-wash);
+	padding: 0.2rem 0.7rem;
 	font-size: 0.75rem;
 	font-weight: 500;
 	white-space: nowrap;
+	color: var(--lp-body);
 }
 
 /* 142 findings in, the few the agent kept highlighted. */
@@ -425,11 +453,29 @@ body {
 .lp-sieve i {
 	aspect-ratio: 1;
 	border-radius: 2px;
-	background: #cfd8e4;
+	background: #d3dbe7;
 }
 
 .lp-sieve i.kept {
 	background: var(--brand-blue);
+}
+
+.lp-check {
+	position: relative;
+	padding-left: 1.75rem;
+	line-height: 1.7;
+}
+
+.lp-check::before {
+	content: "";
+	position: absolute;
+	top: 0.45em;
+	left: 0.2rem;
+	width: 0.9rem;
+	height: 0.5rem;
+	border-bottom: 2px solid var(--brand-blue);
+	border-left: 2px solid var(--brand-blue);
+	transform: rotate(-45deg);
 }
 
 .lp-faq summary {
