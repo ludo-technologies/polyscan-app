@@ -1,9 +1,9 @@
 import type { CSSProperties, ReactNode } from "react";
 import { TONE_COLOR, type Tone } from "@/lib/dashboard/grades";
 
-/* Instrument-panel primitives shared by the dashboard pages. */
+/* Shared pieces of the dashboard pages. */
 
-export function Silkscreen({
+export function Label({
 	children,
 	className = "",
 }: {
@@ -11,15 +11,13 @@ export function Silkscreen({
 	className?: string;
 }) {
 	return (
-		<p
-			className={`font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--text-muted)] ${className}`}
-		>
+		<p className={`text-xs font-medium text-[var(--text-muted)] ${className}`}>
 			{children}
 		</p>
 	);
 }
 
-/* Sharp 1px panel; `tone` adds the 2px colored top edge a reading wears. */
+/* Card; `tone` adds the colored top edge a reading wears. */
 export function Panel({
 	children,
 	className = "",
@@ -30,13 +28,10 @@ export function Panel({
 	tone?: Tone;
 }) {
 	const style: CSSProperties | undefined = tone
-		? { borderTopWidth: 2, borderTopColor: TONE_COLOR[tone] }
+		? { borderTopWidth: 3, borderTopColor: TONE_COLOR[tone] }
 		: undefined;
 	return (
-		<div
-			className={`border border-[var(--border-light)] bg-[var(--bg-card)] ${className}`}
-			style={style}
-		>
+		<div className={`card ${className}`} style={style}>
 			{children}
 		</div>
 	);
@@ -51,7 +46,7 @@ export function Chip({
 }) {
 	return (
 		<span
-			className="inline-flex border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-[11px] font-bold tracking-wide"
+			className="inline-flex rounded-full bg-[var(--bg-subtle)] px-2.5 py-0.5 text-xs font-bold"
 			style={{ color: TONE_COLOR[tone] }}
 		>
 			{children}
@@ -61,17 +56,17 @@ export function Chip({
 
 export function PanelTitle({ children }: { children: ReactNode }) {
 	return (
-		<h3 className="text-base font-semibold text-[var(--text-primary)]">
+		<h3 className="text-base font-bold text-[var(--text-primary)]">
 			{children}
 		</h3>
 	);
 }
 
 export const textLinkClass =
-	"font-mono text-xs uppercase tracking-[0.15em] text-[var(--text-secondary)] transition-colors hover:text-[var(--brand-blue)]";
+	"text-sm font-medium text-[var(--text-secondary)] underline-offset-4 transition-colors hover:text-[var(--brand-blue)] hover:underline";
 
 export const primaryButtonClass =
-	"inline-flex items-center justify-center border border-[var(--brand-blue)] bg-[var(--brand-blue)] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[var(--brand-blue-hover)]";
+	"inline-flex min-h-10 items-center justify-center rounded-lg bg-[var(--brand-blue)] px-4 text-sm font-bold text-white transition-colors hover:bg-[var(--brand-blue-hover)]";
 
 export const secondaryButtonClass =
-	"inline-flex items-center border border-[var(--border-light)] bg-[var(--bg-card)] px-4 py-2 font-mono text-sm font-medium text-[var(--text-primary)] transition-colors hover:border-[var(--brand-blue)] hover:text-[var(--brand-blue)]";
+	"inline-flex min-h-10 items-center rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] px-4 text-sm font-bold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-subtle)]";

@@ -10,7 +10,7 @@ export default function PyscnCard() {
 			aria-label="What is pyscn"
 			className="not-prose my-8 border-l-2 border-[var(--brand-blue)] bg-[var(--bg-card)] py-4 pr-5 pl-5"
 		>
-			<p className="mb-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--text-muted)]">
+			<p className="mb-1 text-xs font-medium text-[var(--text-muted)]">
 				What is pyscn?
 			</p>
 			<p className="mb-3 text-sm leading-relaxed text-[var(--text-secondary)]">

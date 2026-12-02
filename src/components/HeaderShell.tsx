@@ -59,7 +59,7 @@ export default function HeaderShell({
 	const close = () => setMenuOpen(false);
 
 	return (
-		<header className="sticky top-0 z-50 border-b border-[var(--border-light)]/70 bg-[var(--bg-body)]/90 backdrop-blur-xl">
+		<header className="sticky top-0 z-50 border-b border-[var(--border-subtle)] bg-white/90 backdrop-blur-xl">
 			<div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-4 px-4 py-3 sm:px-6 lg:py-4">
 				{brand(close)}
 				<button
@@ -68,7 +68,7 @@ export default function HeaderShell({
 					aria-expanded={menuOpen}
 					aria-controls="primary-navigation"
 					onClick={() => setMenuOpen(!menuOpen)}
-					className="inline-flex min-h-11 items-center gap-2 rounded-md border border-[var(--border-subtle)] px-3 font-mono text-xs text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--brand-blue)] lg:hidden"
+					className="inline-flex min-h-11 items-center gap-2 rounded-md border border-[var(--border-subtle)] px-3 text-sm font-medium text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--brand-blue)] lg:hidden"
 				>
 					{menuOpen ? t("close") : t("menu")}
 					<svg

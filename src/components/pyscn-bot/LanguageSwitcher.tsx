@@ -35,25 +35,25 @@ export default function LanguageSwitcher() {
 			<button
 				type="button"
 				onClick={() => setOpen((v) => !v)}
-				className="flex min-w-[7.5rem] items-center justify-between gap-2 border border-[var(--border-light)] bg-[var(--bg-card)] px-3 py-2 font-mono text-xs text-[var(--text-secondary)] transition-colors hover:border-[var(--brand-blue)] hover:text-[var(--brand-blue)]"
+				className="flex min-w-[7.5rem] items-center justify-between gap-2 rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] px-3 py-2 text-sm text-[var(--text-secondary)] transition-colors hover:border-[var(--brand-blue)] hover:text-[var(--brand-blue)]"
 				aria-expanded={open}
 				aria-haspopup="true"
 			>
 				<span>{LANGUAGE_NAMES[locale as keyof typeof LANGUAGE_NAMES]}</span>
-				<span aria-hidden="true" className="text-[10px]">
+				<span aria-hidden="true" className="text-xs">
 					{open ? "▲" : "▼"}
 				</span>
 			</button>
 
 			{open && (
-				<div className="absolute right-0 z-50 mt-1 w-full border border-[var(--border-light)] bg-[var(--bg-card)]">
+				<div className="absolute right-0 z-50 mt-1 w-full overflow-hidden rounded-lg border border-[var(--border-light)] bg-[var(--bg-card)] shadow-lg">
 					{routing.locales.map((l) => (
 						<Link
 							key={l}
 							href={pathname}
 							locale={l}
 							onClick={() => setOpen(false)}
-							className={`block px-3 py-2 font-mono text-xs transition-colors hover:bg-[var(--bg-subtle)] ${
+							className={`block px-3 py-2 text-sm transition-colors hover:bg-[var(--bg-subtle)] ${
 								l === locale
 									? "text-[var(--brand-blue)]"
 									: "text-[var(--text-secondary)]"

@@ -48,10 +48,10 @@ export default function HealthGauge({
 				/>
 			</svg>
 			<div className="absolute flex flex-col items-center">
-				<span className="font-mono text-4xl font-medium leading-none tracking-[-0.04em] text-[var(--text-primary)]">
+				<span className="tabular-nums text-4xl font-medium leading-none tracking-[-0.04em] text-[var(--text-primary)]">
 					{rounded}
 				</span>
-				<span className="mt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
+				<span className="mt-2 text-xs font-medium text-[var(--text-muted)]">
 					{label}
 				</span>
 			</div>

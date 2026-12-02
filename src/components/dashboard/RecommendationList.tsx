@@ -4,7 +4,7 @@ import type {
 	EnterpriseRecommendation,
 	RecommendationSeverity,
 } from "@/lib/dashboard/types";
-import { Chip, Panel, PanelTitle, Silkscreen } from "./primitives";
+import { Chip, Label, Panel, PanelTitle } from "./primitives";
 
 const SEVERITIES: RecommendationSeverity[] = [
 	"critical",
@@ -49,7 +49,7 @@ export default function RecommendationList({
 		<Panel className="p-6">
 			<div className="flex items-baseline justify-between gap-4">
 				<PanelTitle>{t("actionQueue")}</PanelTitle>
-				<span className="font-mono text-xs text-[var(--text-muted)]">
+				<span className="tabular-nums text-xs text-[var(--text-muted)]">
 					{t("openItems", { count: recommendations.length })}
 				</span>
 			</div>
@@ -58,11 +58,11 @@ export default function RecommendationList({
 				{counts.map(({ severity, count }) => (
 					<li
 						key={severity}
-						className="border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-3 py-2"
+						className="rounded-xl bg-[var(--bg-subtle)] px-4 py-3"
 					>
-						<Silkscreen>{t(severity)}</Silkscreen>
+						<Label>{t(severity)}</Label>
 						<p
-							className="mt-1 font-mono text-lg font-semibold"
+							className="mt-1 tabular-nums text-lg font-semibold"
 							style={{ color: TONE_COLOR[SEVERITY_TONE[severity]] }}
 						>
 							{count}
@@ -75,9 +75,9 @@ export default function RecommendationList({
 				{sorted.map((item) => (
 					<li
 						key={item.id}
-						className="border border-[var(--border-subtle)] p-4"
+						className="rounded-xl border border-[var(--border-subtle)] p-5"
 						style={{
-							borderLeftWidth: 3,
+							borderLeftWidth: 4,
 							borderLeftColor: TONE_COLOR[SEVERITY_TONE[item.severity]],
 						}}
 					>
@@ -86,11 +86,11 @@ export default function RecommendationList({
 								{t(item.severity)}
 							</Chip>
 							<Chip>{item.category}</Chip>
-							<span className="font-mono text-[11px] text-[var(--text-muted)]">
+							<span className="tabular-nums text-xs text-[var(--text-muted)]">
 								{item.id}
 							</span>
 							{item.confidence !== undefined && (
-								<span className="font-mono text-[11px] text-[var(--text-muted)]">
+								<span className="tabular-nums text-xs text-[var(--text-muted)]">
 									conf {Math.round(item.confidence * 100)}%
 								</span>
 							)}
@@ -112,17 +112,17 @@ export default function RecommendationList({
 								] as const
 							).map(([key, value]) => (
 								<div key={key}>
-									<dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
+									<dt className="text-xs font-medium text-[var(--text-muted)]">
 										{t(key)}
 									</dt>
-									<dd className="mt-0.5 font-mono text-xs text-[var(--text-primary)]">
+									<dd className="mt-0.5 tabular-nums text-xs text-[var(--text-primary)]">
 										{value}
 									</dd>
 								</div>
 							))}
 						</dl>
 
-						<p className="mt-3 break-words font-mono text-[11px] text-[var(--text-muted)]">
+						<p className="mt-3 break-words font-mono text-xs text-[var(--text-muted)]">
 							{t("evidence")}: {item.raw}
 						</p>
 					</li>

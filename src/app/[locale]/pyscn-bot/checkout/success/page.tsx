@@ -38,30 +38,24 @@ export default async function CheckoutSuccessPage() {
 		>
 			<SetupSteps>
 				<SetupStep
-					number="01"
+					number="1"
 					title={t("checkout.success.step1.title")}
 					description={t("checkout.success.step1.description")}
 				>
-					<ConfigYaml
-						className="border border-[var(--border-subtle)]"
-						auditInterval="daily"
-					/>
+					<ConfigYaml className="rounded-xl" auditInterval="daily" />
 				</SetupStep>
 				<SetupStep
-					number="02"
+					number="2"
 					title={t("checkout.success.step2.title")}
 					description={t("checkout.success.step2.description")}
 				/>
 				<SetupStep
-					number="03"
+					number="3"
 					title={t("checkout.success.step3.title")}
 					description={t("checkout.success.step3.description")}
 				>
-					<a
-						href={LINKS.appInstall}
-						className="text-sm text-[var(--brand-blue)] hover:text-[var(--brand-blue-hover)]"
-					>
-						{t("checkout.success.step3.button")} →
+					<a href={LINKS.appInstall} className="lp-link">
+						{t("checkout.success.step3.button")}
 					</a>
 				</SetupStep>
 			</SetupSteps>

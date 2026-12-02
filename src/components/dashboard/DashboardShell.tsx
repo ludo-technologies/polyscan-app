@@ -4,11 +4,11 @@ import BotWordmark from "@/components/pyscn-bot/BotWordmark";
 import LanguageSwitcher from "@/components/pyscn-bot/LanguageSwitcher";
 import { Link } from "@/i18n/navigation";
 
-/* Frame of the signed-in pages: brand bar, then a wide instrument bench. */
+/* Frame of the signed-in pages: brand bar, then the page on the wash. */
 export default function DashboardShell({ children }: { children: ReactNode }) {
 	return (
 		<div className="min-h-screen">
-			<nav className="border-b border-[var(--border-light)] bg-[var(--bg-body)]/90 backdrop-blur">
+			<nav className="border-b border-[var(--border-subtle)] bg-white">
 				<div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
 					<Link href="/" className={brandLinkClass}>
 						<BrandTile />

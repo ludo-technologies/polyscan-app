@@ -1,8 +1,8 @@
 import { GRADE_TONE, type Grade, TONE_COLOR } from "@/lib/dashboard/grades";
 
 const SIZE_CLASS = {
-	sm: "size-6 text-xs",
-	lg: "size-12 text-xl",
+	sm: "size-7 rounded-md text-sm",
+	lg: "size-12 rounded-xl text-2xl",
 } as const;
 
 export default function GradeBadge({
@@ -15,8 +15,8 @@ export default function GradeBadge({
 	const color = TONE_COLOR[GRADE_TONE[grade]];
 	return (
 		<span
-			className={`inline-flex items-center justify-center border bg-[var(--bg-card)] font-mono font-bold ${SIZE_CLASS[size]}`}
-			style={{ color, borderColor: color }}
+			className={`inline-flex items-center justify-center font-bold text-white ${SIZE_CLASS[size]}`}
+			style={{ backgroundColor: color }}
 		>
 			{grade}
 		</span>

@@ -51,7 +51,7 @@ export default async function InstalledPage({
 		>
 			<SetupSteps>
 				<SetupStep
-					number="01"
+					number="1"
 					title={t(
 						requested
 							? "installed.requested.auditTitle"
@@ -60,14 +60,14 @@ export default async function InstalledPage({
 					description={t("installed.audit.description")}
 				/>
 				<SetupStep
-					number="02"
+					number="2"
 					title={t("installed.config.title")}
 					description={t("installed.config.description")}
 				>
-					<ConfigYaml className="border border-[var(--border-subtle)]" />
+					<ConfigYaml className="rounded-xl" />
 				</SetupStep>
 				<SetupStep
-					number="03"
+					number="3"
 					title={t("installed.prReview.title")}
 					description={t("installed.prReview.description")}
 				/>
@@ -75,11 +75,8 @@ export default async function InstalledPage({
 
 			<p className="mt-6 text-sm leading-relaxed text-[var(--text-light)]">
 				{t("installed.privateNote")}{" "}
-				<Link
-					href="/#pricing"
-					className="text-[var(--brand-blue)] hover:text-[var(--brand-blue-hover)]"
-				>
-					{t("installed.pricingLink")} →
+				<Link href="/#pricing" className="lp-link">
+					{t("installed.pricingLink")}
 				</Link>
 			</p>
 

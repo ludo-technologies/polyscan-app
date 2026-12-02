@@ -14,12 +14,8 @@ const LAST_UPDATED = "2026-07-26";
 export default function TermsPage() {
 	return (
 		<main className="relative z-10 mx-auto w-full max-w-3xl px-4 py-16 sm:px-6 sm:py-20">
-			<p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[var(--brand-blue)]">
-				Legal
-			</p>
-			<h1 className="mb-3 text-4xl font-black tracking-tight text-[var(--text-primary)] sm:text-5xl">
-				Terms of Service
-			</h1>
+			<p className="mb-3 text-sm font-bold text-[var(--brand-blue)]">Legal</p>
+			<h1 className="page-title mb-3">Terms of Service</h1>
 			<p className="mb-12 text-sm text-[var(--text-muted)]">
 				Last updated: {LAST_UPDATED}
 			</p>
@@ -195,7 +191,7 @@ export default function TermsPage() {
 					href="/"
 					className="text-sm font-medium text-[var(--brand-blue)] transition-colors hover:text-[var(--brand-blue-hover)]"
 				>
-					← Back to home
+					Back to home
 				</Link>
 			</div>
 		</main>

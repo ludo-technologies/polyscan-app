@@ -17,12 +17,7 @@ export default function BlogIndex() {
 
 	return (
 		<main className="relative z-10 mx-auto w-full max-w-3xl px-4 py-16 sm:px-6 sm:py-20">
-			<p className="font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--text-muted)]">
-				Blog
-			</p>
-			<h1 className="type-display mt-3 mb-3 text-4xl font-bold text-[var(--text-primary)] sm:text-5xl">
-				Writing
-			</h1>
+			<h1 className="page-title mb-3">Writing</h1>
 			<p className="mb-12 max-w-2xl text-[var(--text-secondary)]">
 				Notes on code quality, static analysis, and keeping AI-generated
 				codebases maintainable.
@@ -31,7 +26,7 @@ export default function BlogIndex() {
 			{posts.length === 0 ? (
 				<p className="text-[var(--text-muted)]">No posts yet.</p>
 			) : (
-				<ul className="border border-[var(--border-light)] bg-[var(--bg-card)]">
+				<ul className="card overflow-hidden">
 					{posts.map((post) => (
 						<li
 							key={post.slug}
@@ -41,17 +36,17 @@ export default function BlogIndex() {
 								href={`/blog/${post.slug}`}
 								className="group block p-5 transition-colors hover:bg-[var(--bg-subtle)]"
 							>
-								<div className="mb-2 flex flex-wrap items-center gap-2 font-mono text-[11px] uppercase tracking-[0.15em] text-[var(--text-muted)]">
+								<div className="mb-2 flex flex-wrap items-center gap-2 text-xs font-medium text-[var(--text-muted)]">
 									<time dateTime={post.date}>
 										{formatDate(post.date, post.lang)}
 									</time>
 									{post.lang === "ja" && (
-										<span className="border border-[var(--border-subtle)] px-1.5 py-0.5 tracking-normal">
+										<span className="rounded border border-[var(--border-subtle)] px-1.5 py-0.5">
 											日本語
 										</span>
 									)}
 									{post.draft && (
-										<span className="border border-[var(--color-error)] px-1.5 py-0.5 text-[var(--color-error)]">
+										<span className="rounded border border-[var(--color-error)] px-1.5 py-0.5 text-[var(--color-error)]">
 											Draft
 										</span>
 									)}
@@ -71,9 +66,9 @@ export default function BlogIndex() {
 			<div className="mt-12 border-t border-[var(--border-subtle)] pt-6">
 				<a
 					href="/blog/feed.xml"
-					className="font-mono text-sm font-medium text-[var(--brand-blue)] transition-colors hover:text-[var(--brand-blue-hover)]"
+					className="text-sm font-medium text-[var(--brand-blue)] transition-colors hover:text-[var(--brand-blue-hover)]"
 				>
-					RSS feed →
+					RSS feed
 				</a>
 			</div>
 		</main>

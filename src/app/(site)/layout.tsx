@@ -12,14 +12,14 @@ import "../globals.css";
 
 export const metadata: Metadata = {
 	metadataBase: new URL(getSiteUrl()),
-	title: "Polyscan — Your whole codebase, audited every week",
+	title: "Polyscan — An AI audit of code quality and security, every week",
 	description:
-		"Polyscan audits your whole GitHub repository every week. Open-source static analysis finds candidate problems, an AI agent reads the actual code to check the important ones, and up to ten recommendations arrive as a GitHub Issue.",
+		"Polyscan is an AI that checks your GitHub repositories every week. It finds credentials left in the code, vulnerable libraries and code that slows development down, and delivers a score and prioritized recommendations as a GitHub Issue.",
 	keywords: [...SITE_KEYWORDS],
 	openGraph: {
-		title: "Polyscan — Your whole codebase, audited every week",
+		title: "Polyscan — An AI audit of code quality and security, every week",
 		description:
-			"Static analysis finds candidate problems across the whole repository, an AI agent checks the important ones against the code, and up to ten recommendations arrive as a GitHub Issue every week.",
+			"Connect GitHub. Polyscan finds security problems and code that slows development down, and reports a score and recommendations every week.",
 		type: "website",
 	},
 };

@@ -1,8 +1,8 @@
 import { useFormatter, useTranslations } from "next-intl";
 import type { AccountInfo } from "@/lib/dashboard/types";
 import {
+	Label,
 	primaryButtonClass,
-	Silkscreen,
 	secondaryButtonClass,
 	textLinkClass,
 } from "./primitives";
@@ -21,7 +21,7 @@ export default function AccountHeader({
 	const format = useFormatter();
 
 	return (
-		<header className="mb-10 flex flex-col gap-6 border border-[var(--border-light)] bg-[var(--bg-card)] p-5 sm:flex-row sm:items-start sm:justify-between">
+		<header className="card mb-8 flex flex-col gap-6 p-6 sm:flex-row sm:items-center sm:justify-between">
 			<div className="flex items-center gap-4">
 				{/* biome-ignore lint/performance/noImgElement: external GitHub avatar URL, not a local/optimizable asset */}
 				<img
@@ -29,10 +29,10 @@ export default function AccountHeader({
 					alt=""
 					width={56}
 					height={56}
-					className="size-14 border border-[var(--border-subtle)]"
+					className="size-14 rounded-full border border-[var(--border-subtle)]"
 				/>
 				<div>
-					<h1 className="font-mono text-xl font-bold text-[var(--text-primary)]">
+					<h1 className="tabular-nums text-xl font-bold text-[var(--text-primary)]">
 						{account.login}
 					</h1>
 					<p className="mt-1 text-sm text-[var(--text-secondary)]">
@@ -42,20 +42,21 @@ export default function AccountHeader({
 			</div>
 
 			<div className="sm:text-right">
-				<Silkscreen>{t("plan")}</Silkscreen>
+				<Label>{t("plan")}</Label>
 				<div className="mt-2 flex items-baseline gap-3 sm:justify-end">
 					<span
-						className="font-mono text-2xl font-bold"
+						className="tabular-nums text-2xl font-bold"
 						style={{
 							color: account.isPaid
 								? "var(--brand-blue)"
 								: "var(--text-primary)",
 						}}
 					>
-						{account.planName.toUpperCase()}
+						{account.planName.charAt(0).toUpperCase() +
+							account.planName.slice(1)}
 					</span>
 					{account.updatedAt && (
-						<span className="font-mono text-xs text-[var(--text-muted)]">
+						<span className="tabular-nums text-xs text-[var(--text-muted)]">
 							{t("since")}{" "}
 							{format.dateTime(new Date(account.updatedAt), {
 								dateStyle: "medium",
@@ -69,7 +70,7 @@ export default function AccountHeader({
 							href="/pyscn-bot/api/auth?plan=pro"
 							className={primaryButtonClass}
 						>
-							{t("upgradeToPro")} →
+							{t("upgradeToPro")}
 						</a>
 					)}
 					{account.hasStripeSubscription && (
@@ -78,7 +79,7 @@ export default function AccountHeader({
 							className={secondaryButtonClass}
 							title={t("manageSubscriptionNote")}
 						>
-							{t("manageSubscription")} →
+							{t("manageSubscription")}
 						</a>
 					)}
 					<a href="/pyscn-bot/api/logout" className={textLinkClass}>

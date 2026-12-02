@@ -15,10 +15,10 @@ import {
 import type { ExecutiveSummary } from "@/lib/dashboard/types";
 import {
 	Chip,
+	Label,
 	Panel,
 	PanelTitle,
 	primaryButtonClass,
-	Silkscreen,
 } from "./primitives";
 
 export const KPI_TONE: Record<KpiStatus, Tone> = {
@@ -60,16 +60,16 @@ function KpiTile({
 	const tone = KPI_TONE[status];
 	return (
 		<Panel className="p-4" tone={tone}>
-			<Silkscreen>{label}</Silkscreen>
+			<Label>{label}</Label>
 			<p
-				className="mt-2 font-mono text-2xl font-medium"
+				className="mt-2 tabular-nums text-2xl font-medium"
 				style={{ color: TONE_COLOR[tone] }}
 			>
 				{value}
 			</p>
 			{caption && (
 				<p
-					className="mt-1 font-mono text-[11px]"
+					className="mt-1 tabular-nums text-xs"
 					style={{ color: TONE_COLOR[captionTone ?? "muted"] }}
 				>
 					{caption}
@@ -107,7 +107,7 @@ export default function ExecutiveSummarySection({
 				<div className="flex items-start gap-3">
 					<span
 						aria-hidden="true"
-						className="font-mono text-lg leading-6"
+						className="tabular-nums text-lg leading-6"
 						style={{ color: TONE_COLOR[overallTone] }}
 					>
 						{OVERALL_MARK[status.overall]}
@@ -128,16 +128,16 @@ export default function ExecutiveSummarySection({
 					}}
 					className={primaryButtonClass}
 				>
-					{t("exportPdf")} →
+					{t("exportPdf")}
 				</Link>
 			</Panel>
 
 			<div className="mt-8 mb-6">
-				<Silkscreen>{t("enterprise")}</Silkscreen>
-				<h2 className="type-display mt-2 text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
+				<Label>{t("enterprise")}</Label>
+				<h2 className="mt-2 text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
 					{t("executiveSummary")}
 				</h2>
-				<p className="mt-2 font-mono text-xs text-[var(--text-muted)]">
+				<p className="mt-2 tabular-nums text-xs text-[var(--text-muted)]">
 					{t("generatedAt")}:{" "}
 					{format.dateTime(new Date(summary.generatedAt), {
 						dateStyle: "medium",
@@ -190,7 +190,7 @@ export default function ExecutiveSummarySection({
 							{summary.topRisks.map((risk) => (
 								<li
 									key={`${risk.repo}:${risk.id}`}
-									className="border border-[var(--border-subtle)] p-4"
+									className="rounded-xl border border-[var(--border-subtle)] p-4"
 									style={{
 										borderLeftWidth: 3,
 										borderLeftColor: TONE_COLOR[SEVERITY_TONE[risk.severity]],
@@ -201,14 +201,14 @@ export default function ExecutiveSummarySection({
 											{t(risk.severity)}
 										</Chip>
 										<Chip>{risk.category}</Chip>
-										<span className="font-mono text-[11px] text-[var(--text-muted)]">
+										<span className="tabular-nums text-xs text-[var(--text-muted)]">
 											{risk.repo}
 										</span>
 									</div>
 									<p className="mt-2 text-sm font-medium text-[var(--text-primary)]">
 										{risk.title}
 									</p>
-									<p className="mt-2 font-mono text-[11px] text-[var(--text-muted)]">
+									<p className="mt-2 tabular-nums text-xs text-[var(--text-muted)]">
 										{t("status")}: {risk.status} · {t("owner")}: {risk.owner} ·{" "}
 										{t("due")}: {risk.dueDate}
 									</p>
@@ -229,9 +229,9 @@ export default function ExecutiveSummarySection({
 							{actions.map((item, index) => (
 								<li
 									key={item.kind}
-									className="grid gap-x-4 border border-[var(--border-subtle)] p-4 sm:grid-cols-[2rem_1fr]"
+									className="grid gap-x-4 rounded-xl border border-[var(--border-subtle)] p-4 sm:grid-cols-[2rem_1fr]"
 								>
-									<span className="font-mono text-[11px] text-[var(--brand-blue)]">
+									<span className="tabular-nums text-xs text-[var(--brand-blue)]">
 										{String(index + 1).padStart(2, "0")}
 									</span>
 									<div>
@@ -241,7 +241,7 @@ export default function ExecutiveSummarySection({
 										<p className="mt-1 text-sm text-[var(--text-secondary)]">
 											{item.reason}
 										</p>
-										<p className="mt-2 font-mono text-[11px] text-[var(--text-muted)]">
+										<p className="mt-2 tabular-nums text-xs text-[var(--text-muted)]">
 											{t("owner")}: {item.owner} · {t("due")}: {item.dueDate}
 										</p>
 									</div>
@@ -254,16 +254,16 @@ export default function ExecutiveSummarySection({
 
 			<div className="mt-6 grid gap-6 lg:grid-cols-2">
 				<Panel className="p-6" tone={deltaTone}>
-					<Silkscreen>{t("healthDelta30d")}</Silkscreen>
+					<Label>{t("healthDelta30d")}</Label>
 					<p
-						className="mt-2 font-mono text-3xl font-medium"
+						className="mt-2 tabular-nums text-3xl font-medium"
 						style={{ color: TONE_COLOR[deltaTone] }}
 					>
 						{formatDelta(summary.trend.healthDelta30d)}
 					</p>
 				</Panel>
 				<Panel className="p-6">
-					<Silkscreen>{t("gradeDowngrades")}</Silkscreen>
+					<Label>{t("gradeDowngrades")}</Label>
 					{summary.trend.gradeDowngradedRepos.length === 0 ? (
 						<p className="mt-2 text-sm text-[var(--reading-ok)]">
 							{t("noGradeDowngrades")}
@@ -273,7 +273,7 @@ export default function ExecutiveSummarySection({
 							{summary.trend.gradeDowngradedRepos.map((repo) => (
 								<li
 									key={repo}
-									className="font-mono text-sm text-[var(--text-primary)]"
+									className="tabular-nums text-sm text-[var(--text-primary)]"
 								>
 									<span
 										aria-hidden="true"

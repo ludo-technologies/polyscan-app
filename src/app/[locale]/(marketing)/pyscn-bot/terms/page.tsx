@@ -546,7 +546,6 @@ export default async function TermsPage({
 			<div className="mx-auto max-w-3xl px-4 sm:px-6">
 				<SubpageHeader
 					backLabel={t("legal.backToHome")}
-					eyebrow="Legal"
 					title={t("siteFooter.terms")}
 					lede={
 						<span className="font-mono text-sm text-[var(--text-muted)]">

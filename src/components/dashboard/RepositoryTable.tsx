@@ -5,10 +5,18 @@ import { LINKS } from "@/lib/links";
 import GradeBadge from "./GradeBadge";
 import { Panel } from "./primitives";
 
-const headClass =
-	"px-4 py-3 font-mono text-[11px] font-normal uppercase tracking-[0.15em] text-[var(--text-muted)]";
+const headClass = "px-4 py-3 text-xs font-medium text-[var(--text-muted)]";
 const numberClass =
-	"px-4 py-3 text-center font-mono text-sm tabular-nums text-[var(--text-primary)]";
+	"px-5 py-4 text-center text-sm tabular-nums text-[var(--text-primary)]";
+
+/* Quality scores, shown as the table gets room. Security stays visible at
+   every width. */
+const DETAIL_COLUMNS = [
+	{ key: "complexity", score: "complexityScore", show: "md:table-cell" },
+	{ key: "duplication", score: "duplicationScore", show: "md:table-cell" },
+	{ key: "deadCode", score: "deadCodeScore", show: "lg:table-cell" },
+	{ key: "architecture", score: "architectureScore", show: "lg:table-cell" },
+] as const;
 
 export default function RepositoryTable({
 	repositories,
@@ -28,7 +36,7 @@ export default function RepositoryTable({
 						href={LINKS.appInstall}
 						className="text-[var(--brand-blue)] hover:text-[var(--brand-blue-hover)]"
 					>
-						GitHub →
+						GitHub
 					</a>
 				</p>
 			</Panel>
@@ -39,7 +47,7 @@ export default function RepositoryTable({
 		<Panel className="overflow-x-auto">
 			<table className="w-full">
 				<thead>
-					<tr className="border-b border-[var(--border-light)] bg-[var(--bg-subtle)]">
+					<tr className="border-b border-[var(--border-subtle)]">
 						<th scope="col" className={`${headClass} text-left`}>
 							{t("repository")}
 						</th>
@@ -49,36 +57,18 @@ export default function RepositoryTable({
 						<th scope="col" className={`${headClass} text-center`}>
 							{t("health")}
 						</th>
-						<th
-							scope="col"
-							className={`${headClass} hidden text-center md:table-cell`}
-						>
-							{t("complexity")}
-						</th>
-						<th
-							scope="col"
-							className={`${headClass} hidden text-center md:table-cell`}
-						>
-							{t("deadCode")}
-						</th>
-						<th
-							scope="col"
-							className={`${headClass} hidden text-center lg:table-cell`}
-						>
-							{t("duplication")}
-						</th>
-						<th
-							scope="col"
-							className={`${headClass} hidden text-center lg:table-cell`}
-						>
+						<th scope="col" className={`${headClass} text-center`}>
 							{t("security")}
 						</th>
-						<th
-							scope="col"
-							className={`${headClass} hidden text-center lg:table-cell`}
-						>
-							{t("architecture")}
-						</th>
+						{DETAIL_COLUMNS.map(({ key, show }) => (
+							<th
+								key={key}
+								scope="col"
+								className={`${headClass} hidden text-center ${show}`}
+							>
+								{t(key)}
+							</th>
+						))}
 						<th scope="col" className={`${headClass} text-right`}>
 							{t("lastReport")}
 						</th>
@@ -90,32 +80,23 @@ export default function RepositoryTable({
 							key={repo.repoName}
 							className="border-b border-[var(--border-subtle)] transition-colors last:border-b-0 hover:bg-[var(--bg-subtle)]"
 						>
-							<td className="px-4 py-3">
+							<td className="px-5 py-4">
 								<Link
 									href={`/pyscn-bot/account/repo/${encodeURIComponent(repo.repoName)}`}
-									className="font-medium text-[var(--brand-blue)] hover:text-[var(--brand-blue-hover)]"
+									className="font-bold text-[var(--brand-blue)] hover:text-[var(--brand-blue-hover)]"
 								>
 									{repo.repoName}
 								</Link>
 							</td>
-							<td className="px-4 py-3 text-center">
+							<td className="px-5 py-4 text-center">
 								<GradeBadge grade={repo.grade} />
 							</td>
-							<td className={numberClass}>{repo.healthScore}</td>
-							<td className={`${numberClass} hidden md:table-cell`}>
-								{repo.complexityScore}
-							</td>
-							<td className={`${numberClass} hidden md:table-cell`}>
-								{repo.deadCodeScore}
-							</td>
-							<td className={`${numberClass} hidden lg:table-cell`}>
-								{repo.duplicationScore}
-							</td>
-							<td className={`${numberClass} hidden lg:table-cell`}>
+							<td className={`${numberClass} font-bold`}>{repo.healthScore}</td>
+							<td className={numberClass}>
 								<div className="leading-tight">
 									<div>{repo.securityScore}</div>
 									<div
-										className="font-sans text-[11px]"
+										className="text-xs"
 										style={{
 											color:
 												repo.securityIssues > 0
@@ -127,10 +108,12 @@ export default function RepositoryTable({
 									</div>
 								</div>
 							</td>
-							<td className={`${numberClass} hidden lg:table-cell`}>
-								{repo.architectureScore}
-							</td>
-							<td className="px-4 py-3 text-right font-mono text-xs text-[var(--text-muted)]">
+							{DETAIL_COLUMNS.map(({ key, score, show }) => (
+								<td key={key} className={`${numberClass} hidden ${show}`}>
+									{repo[score]}
+								</td>
+							))}
+							<td className="px-5 py-4 text-right text-sm text-[var(--text-muted)]">
 								{format.dateTime(new Date(repo.periodEnd), {
 									dateStyle: "medium",
 								})}

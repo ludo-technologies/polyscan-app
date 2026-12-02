@@ -1,5 +1,5 @@
 import { scoreTone, TONE_COLOR, type Tone } from "@/lib/dashboard/grades";
-import { Panel, Silkscreen } from "./primitives";
+import { Label, Panel } from "./primitives";
 
 /* One metric as a meter: reading, then the 0-100 track under it. */
 export default function ScoreCard({
@@ -17,18 +17,18 @@ export default function ScoreCard({
 
 	return (
 		<Panel className="p-4">
-			<Silkscreen>{label}</Silkscreen>
+			<Label>{label}</Label>
 			<div className="mt-2 flex items-baseline gap-1.5">
-				<span className="font-mono text-2xl font-medium" style={{ color }}>
+				<span className="tabular-nums text-2xl font-medium" style={{ color }}>
 					{score}
 				</span>
-				<span className="font-mono text-xs text-[var(--text-muted)]">
+				<span className="tabular-nums text-xs text-[var(--text-muted)]">
 					/ 100
 				</span>
 			</div>
-			<div className="mt-3 h-1.5 bg-[var(--bg-subtle)]">
+			<div className="mt-3 h-1.5 overflow-hidden rounded-full bg-[var(--bg-subtle)]">
 				<div
-					className="h-full"
+					className="h-full rounded-full"
 					style={{
 						width: `${Math.max(0, Math.min(score, 100))}%`,
 						backgroundColor: color,
@@ -37,7 +37,7 @@ export default function ScoreCard({
 			</div>
 			{caption && (
 				<p
-					className="mt-2 font-mono text-[11px]"
+					className="mt-2 tabular-nums text-xs"
 					style={{ color: TONE_COLOR[captionTone] }}
 				>
 					{caption}

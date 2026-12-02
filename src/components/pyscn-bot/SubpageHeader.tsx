@@ -1,35 +1,30 @@
 import type { ReactNode } from "react";
 import { Link } from "@/i18n/navigation";
 
-/* Shared header for Polyscan subpages (how-it-works, contact, legal):
-   back link, silkscreen eyebrow, display title, optional lede. */
+/* Shared header for the contact and legal pages: back link, title, optional
+   lede. */
 export default function SubpageHeader({
 	backLabel,
-	eyebrow,
 	title,
 	lede,
 }: {
 	backLabel: string;
-	eyebrow: string;
 	title: string;
 	lede?: ReactNode;
 }) {
 	return (
-		<header className="mb-12">
+		<header className="mb-10">
 			<Link
 				href="/"
-				className="home-text-link mb-8 inline-flex text-[var(--text-secondary)] transition-colors hover:text-[var(--brand-blue)]"
+				className="mb-6 inline-flex text-sm font-medium text-[var(--text-secondary)] underline-offset-4 hover:text-[var(--brand-blue)] hover:underline"
 			>
-				← {backLabel}
+				{backLabel}
 			</Link>
-			<p className="font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--text-muted)]">
-				{eyebrow}
-			</p>
-			<h1 className="type-display mt-3 text-4xl font-bold text-[var(--text-primary)] sm:text-5xl">
-				{title}
-			</h1>
+			<h1 className="page-title">{title}</h1>
 			{lede && (
-				<p className="mt-4 max-w-2xl text-[var(--text-secondary)]">{lede}</p>
+				<p className="mt-4 max-w-2xl leading-[1.85] text-[var(--text-secondary)]">
+					{lede}
+				</p>
 			)}
 		</header>
 	);

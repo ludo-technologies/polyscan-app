@@ -234,7 +234,7 @@ export default async function Home() {
 					<div>
 						<ul className="space-y-4">
 							{securityItems.map((item, i) => (
-								<li key={item.title} className="lp-card flex gap-5 p-6 sm:p-7">
+								<li key={item.title} className="card flex gap-5 p-6 sm:p-7">
 									<span className="lp-icon" aria-hidden="true">
 										<svg
 											aria-hidden="true"
@@ -396,7 +396,7 @@ export default async function Home() {
 					</h2>
 					<p className="lp-lede">{t("pricing.subtitle")}</p>
 					<div className="mt-12 grid gap-6 lg:grid-cols-3">
-						<div className="lp-card flex flex-col p-7 sm:p-8">
+						<div className="card flex flex-col p-7 sm:p-8">
 							<h3 className="text-lg font-bold">{t("pricing.free._")}</h3>
 							<p className="mt-4 flex h-14 items-baseline gap-1.5">
 								<span className="text-5xl font-bold">$0</span>
@@ -418,7 +418,7 @@ export default async function Home() {
 							/>
 						</div>
 
-						<div className="lp-card flex flex-col !border-[var(--lp-ink)] p-7 shadow-[0_24px_48px_-28px_#0a173080] sm:p-8">
+						<div className="card flex flex-col !border-[var(--lp-ink)] p-7 shadow-[0_24px_48px_-28px_#0a173080] sm:p-8">
 							<div className="flex items-baseline justify-between gap-3">
 								<h3 className="text-lg font-bold">{t("pricing.pro._")}</h3>
 								<span className="rounded-full bg-[var(--brand-blue-light)] px-3 py-1 text-xs font-bold text-[var(--brand-blue-active)]">
@@ -454,7 +454,7 @@ export default async function Home() {
 							)}
 						</div>
 
-						<div className="lp-card flex flex-col p-7 sm:p-8">
+						<div className="card flex flex-col p-7 sm:p-8">
 							<h3 className="text-lg font-bold">{t("pricing.enterprise._")}</h3>
 							<p className="mt-4 flex h-14 items-center text-3xl font-bold">
 								{t("pricing.enterprise.price")}

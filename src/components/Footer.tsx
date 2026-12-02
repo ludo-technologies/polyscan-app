@@ -39,8 +39,7 @@ const legalLinks: FooterLink[] = [
 const linkClass =
 	"text-[var(--text-secondary)] transition-colors hover:text-[var(--brand-blue)]";
 
-const headingClass =
-	"mb-4 font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--text-secondary)]";
+const headingClass = "mb-4 text-sm font-bold text-[var(--text-primary)]";
 
 export default async function Footer() {
 	const t = await getTranslations("siteFooter");

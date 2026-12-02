@@ -75,19 +75,19 @@ export default function ExecutivePrint({
 			<div className="print-sheet mx-auto max-w-4xl border border-[var(--border-light)] bg-[var(--bg-card)] p-8">
 				<div className="print-hide mb-6 flex items-center justify-between">
 					<Link href="/pyscn-bot/account" className={textLinkClass}>
-						← {t("backToDashboard")}
+						{t("backToDashboard")}
 					</Link>
 					<PrintButton label={t("exportPdf")} />
 				</div>
 
 				<header className="mb-6">
-					<p className="font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--text-muted)]">
+					<p className="text-xs font-medium text-[var(--text-muted)]">
 						{t("enterprise")} · {owner}
 					</p>
-					<h1 className="type-display mt-2 text-2xl font-bold text-[var(--text-primary)]">
+					<h1 className="mt-2 text-2xl font-bold text-[var(--text-primary)]">
 						{t("executiveSummary")}
 					</h1>
-					<p className="mt-2 font-mono text-xs text-[var(--text-secondary)]">
+					<p className="mt-2 tabular-nums text-xs text-[var(--text-secondary)]">
 						{t("generatedAt")}:{" "}
 						{format.dateTime(new Date(summary.generatedAt), {
 							dateStyle: "medium",
@@ -107,7 +107,7 @@ export default function ExecutivePrint({
 				>
 					<span
 						aria-hidden="true"
-						className="font-mono leading-5"
+						className="tabular-nums leading-5"
 						style={{ color: TONE_COLOR[overallTone] }}
 					>
 						{OVERALL_MARK[status.overall]}
@@ -132,14 +132,14 @@ export default function ExecutivePrint({
 								borderTopColor: TONE_COLOR[KPI_TONE[kpi.status]],
 							}}
 						>
-							<p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
+							<p className="text-xs font-medium text-[var(--text-muted)]">
 								{kpi.label}
 							</p>
-							<p className="mt-1 font-mono text-xl font-medium text-[var(--text-primary)]">
+							<p className="mt-1 tabular-nums text-xl font-medium text-[var(--text-primary)]">
 								{kpi.value}
 							</p>
 							{kpi.caption && (
-								<p className="font-mono text-[10px] text-[var(--text-muted)]">
+								<p className="tabular-nums text-xs text-[var(--text-muted)]">
 									{kpi.caption}
 								</p>
 							)}
@@ -155,7 +155,7 @@ export default function ExecutivePrint({
 						</p>
 					) : (
 						<table className="w-full border border-[var(--border-subtle)] text-left text-sm">
-							<thead className="bg-[var(--bg-subtle)] font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--text-muted)]">
+							<thead className="bg-[var(--bg-subtle)] text-xs font-medium text-[var(--text-muted)]">
 								<tr>
 									{(
 										[
@@ -183,11 +183,11 @@ export default function ExecutivePrint({
 										<td className={cellClass}>{risk.category}</td>
 										<td className={cellClass}>{t(risk.severity)}</td>
 										<td className={cellClass}>{risk.status}</td>
-										<td className={`${cellClass} font-mono text-xs`}>
+										<td className={`${cellClass} tabular-nums text-xs`}>
 											{risk.repo}
 										</td>
 										<td className={cellClass}>{risk.owner}</td>
-										<td className={`${cellClass} font-mono text-xs`}>
+										<td className={`${cellClass} tabular-nums text-xs`}>
 											{risk.dueDate}
 										</td>
 									</tr>
@@ -213,7 +213,7 @@ export default function ExecutivePrint({
 									<p className="text-[var(--text-secondary)]">
 										{t("reason")}: {item.reason}
 									</p>
-									<p className="font-mono text-xs text-[var(--text-muted)]">
+									<p className="tabular-nums text-xs text-[var(--text-muted)]">
 										{t("owner")}: {item.owner} · {t("due")}: {item.dueDate}
 									</p>
 								</li>
@@ -226,7 +226,7 @@ export default function ExecutivePrint({
 					<PrintHeading>{t("trend30d")}</PrintHeading>
 					<p className="text-sm text-[var(--text-primary)]">
 						{t("healthDelta30d")}:{" "}
-						<strong className="font-mono">
+						<strong className="">
 							{formatDelta(summary.trend.healthDelta30d)}
 						</strong>
 					</p>

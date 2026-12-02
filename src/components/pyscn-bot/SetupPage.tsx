@@ -24,9 +24,9 @@ export default function SetupPage({
 
 	return (
 		<div className="min-h-screen">
-			<nav className="border-b border-[var(--border-light)] bg-[var(--bg-body)]/90 backdrop-blur">
+			<nav className="border-b border-[var(--border-subtle)] bg-white">
 				<div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-					<Link href="/pyscn-bot" className={brandLinkClass}>
+					<Link href="/" className={brandLinkClass}>
 						<BrandTile />
 						<BotWordmark className="text-xl tracking-tight" />
 					</Link>
@@ -36,23 +36,29 @@ export default function SetupPage({
 
 			<main className="mx-auto max-w-3xl px-4 py-16 sm:px-6 sm:py-20">
 				<header className="mb-12">
-					<p className="font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--reading-ok)]">
-						● {eyebrow}
+					<p className="inline-flex items-center gap-2 rounded-full bg-[#e3f4ee] px-3 py-1 text-sm font-bold text-[var(--reading-ok)]">
+						<span
+							aria-hidden="true"
+							className="size-2 rounded-full bg-[var(--reading-ok)]"
+						/>
+						{eyebrow}
 					</p>
-					<h1 className="type-display mt-3 mb-3 text-balance text-4xl font-bold text-[var(--text-primary)] [word-break:auto-phrase] sm:text-5xl">
-						{title}
-					</h1>
-					{lede && <p className="text-[var(--text-secondary)]">{lede}</p>}
+					<h1 className="page-title mt-4 mb-3">{title}</h1>
+					{lede && (
+						<p className="leading-[1.85] text-[var(--text-secondary)]">
+							{lede}
+						</p>
+					)}
 				</header>
 
 				{children}
 
 				<footer className="mt-12 flex flex-col gap-3 border-t border-[var(--border-subtle)] pt-6 sm:flex-row sm:items-start sm:justify-between">
 					<Link
-						href="/pyscn-bot"
-						className="font-mono text-xs uppercase tracking-[0.15em] text-[var(--text-secondary)] transition-colors hover:text-[var(--brand-blue)]"
+						href="/"
+						className="text-sm font-medium text-[var(--text-secondary)] underline-offset-4 hover:text-[var(--brand-blue)] hover:underline"
 					>
-						← {t("setup.backToHome")}
+						{t("setup.backToHome")}
 					</Link>
 					<p className="text-xs leading-relaxed text-[var(--text-muted)] sm:text-right">
 						{t("setup.support")}{" "}
@@ -74,7 +80,7 @@ export default function SetupPage({
 /* Numbered list of setup steps */
 export function SetupSteps({ children }: { children: ReactNode }) {
 	return (
-		<ol className="border border-[var(--border-light)] bg-[var(--bg-card)] [&>li:not(:last-child)]:border-b [&>li:not(:last-child)]:border-[var(--border-subtle)]">
+		<ol className="card [&>li:not(:last-child)]:border-b [&>li:not(:last-child)]:border-[var(--border-subtle)]">
 			{children}
 		</ol>
 	);
@@ -92,16 +98,16 @@ export function SetupStep({
 	children?: ReactNode;
 }) {
 	return (
-		<li className="grid gap-x-5 gap-y-3 p-6 sm:grid-cols-[2.5rem_1fr]">
-			<span className="font-mono text-[11px] text-[var(--text-muted)]">
+		<li className="grid gap-x-5 gap-y-3 p-6 sm:grid-cols-[2rem_1fr] sm:p-7">
+			<span className="grid size-7 place-items-center rounded-full bg-[var(--bg-ink)] text-xs font-bold text-white">
 				{number}
 			</span>
 			<div className="min-w-0">
-				<h2 className="mb-2 text-lg font-semibold text-[var(--text-primary)]">
+				<h2 className="mb-2 text-lg font-bold text-[var(--text-primary)]">
 					{title}
 				</h2>
 				<p
-					className={`text-sm leading-relaxed text-[var(--text-light)] ${children ? "mb-4" : ""}`}
+					className={`leading-[1.85] text-[var(--text-secondary)] ${children ? "mb-4" : ""}`}
 				>
 					{description}
 				</p>
