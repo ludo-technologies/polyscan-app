@@ -12,7 +12,7 @@ export const linkClass =
 	"inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-subtle)] hover:text-[var(--brand-blue)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--brand-blue)]";
 
 export const accentLinkClass =
-	"inline-flex min-h-11 w-full items-center justify-between gap-3 rounded-md bg-[var(--brand-blue)] px-4 text-sm font-medium text-white transition-colors hover:bg-[var(--brand-blue-hover)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--brand-blue)] md:ml-3 md:w-auto";
+	"inline-flex min-h-11 w-full items-center justify-between gap-3 rounded-md bg-[var(--brand-blue)] px-4 text-sm font-medium text-white transition-colors hover:bg-[var(--brand-blue-hover)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--brand-blue)] lg:ml-3 lg:w-auto";
 
 export const brandLinkClass =
 	"inline-flex min-h-11 items-center gap-3 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--brand-blue)]";
@@ -60,7 +60,7 @@ export default function HeaderShell({
 
 	return (
 		<header className="sticky top-0 z-50 border-b border-[var(--border-light)]/70 bg-[var(--bg-body)]/90 backdrop-blur-xl">
-			<div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-4 px-4 py-3 sm:px-6 md:py-4">
+			<div className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-x-4 px-4 py-3 sm:px-6 lg:py-4">
 				{brand(close)}
 				<button
 					ref={menuButton}
@@ -68,7 +68,7 @@ export default function HeaderShell({
 					aria-expanded={menuOpen}
 					aria-controls="primary-navigation"
 					onClick={() => setMenuOpen(!menuOpen)}
-					className="inline-flex min-h-11 items-center gap-2 rounded-md border border-[var(--border-subtle)] px-3 font-mono text-xs text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--brand-blue)] md:hidden"
+					className="inline-flex min-h-11 items-center gap-2 rounded-md border border-[var(--border-subtle)] px-3 font-mono text-xs text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--brand-blue)] lg:hidden"
 				>
 					{menuOpen ? t("close") : t("menu")}
 					<svg
@@ -92,9 +92,9 @@ export default function HeaderShell({
 							menuButton.current?.focus();
 						}
 					}}
-					className={`${menuOpen ? "block" : "hidden"} mt-3 w-full border-t border-[var(--border-subtle)] pt-3 md:mt-0 md:block md:w-auto md:border-0 md:pt-0`}
+					className={`${menuOpen ? "block" : "hidden"} mt-3 w-full border-t border-[var(--border-subtle)] pt-3 lg:mt-0 lg:block lg:w-auto lg:border-0 lg:pt-0`}
 				>
-					<ul className="flex flex-col gap-1 md:flex-row md:items-center md:gap-2">
+					<ul className="flex flex-col gap-1 lg:flex-row lg:items-center lg:gap-2">
 						{children(close)}
 					</ul>
 				</nav>

@@ -5,7 +5,7 @@ import { getMessages, setRequestLocale } from "next-intl/server";
 import type { ReactNode } from "react";
 import Analytics from "@/components/Analytics";
 import { routing } from "@/i18n/routing";
-import { archivo, jetbrains } from "@/lib/fonts";
+import { archivo, jetbrains, zenKaku } from "@/lib/fonts";
 import { getSiteUrl } from "@/lib/site-url";
 import "../globals.css";
 
@@ -43,7 +43,9 @@ export default async function LocaleRootLayout({
 
 	return (
 		<html lang={locale}>
-			<body className={`${archivo.variable} ${jetbrains.variable} antialiased`}>
+			<body
+				className={`${archivo.variable} ${jetbrains.variable} ${locale === "ja" ? zenKaku.variable : ""} antialiased`}
+			>
 				<Analytics />
 				<NextIntlClientProvider messages={messages}>
 					{children}

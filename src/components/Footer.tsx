@@ -14,8 +14,8 @@ type FooterLink =
 	| { key: string; kind: "external"; href: string };
 
 const productLinks: FooterLink[] = [
-	{ key: "features", kind: "home", hash: "features" },
-	{ key: "agent", kind: "home", hash: "agent" },
+	{ key: "security", kind: "home", hash: "security" },
+	{ key: "quality", kind: "home", hash: "quality" },
 	{ key: "pricing", kind: "home", hash: "pricing" },
 	{ key: "faq", kind: "home", hash: "faq" },
 	{ key: "howItWorks", kind: "localized", href: "/pyscn-bot/how-it-works" },

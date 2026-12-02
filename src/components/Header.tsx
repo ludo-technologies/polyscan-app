@@ -39,11 +39,20 @@ export default function Header({
 				<>
 					<li>
 						<LocaleLink
-							href={{ pathname: "/", hash: "features" }}
+							href={{ pathname: "/", hash: "security" }}
 							onClick={close}
 							className={linkClass}
 						>
-							{t("nav.features")}
+							{t("nav.security")}
+						</LocaleLink>
+					</li>
+					<li>
+						<LocaleLink
+							href={{ pathname: "/", hash: "quality" }}
+							onClick={close}
+							className={linkClass}
+						>
+							{t("nav.quality")}
 						</LocaleLink>
 					</li>
 					<li>
@@ -82,7 +91,7 @@ export default function Header({
 						</a>
 					</li>
 					{languageSwitcher && (
-						<li className="md:ml-2">
+						<li className="lg:ml-2">
 							<LanguageSwitcher />
 						</li>
 					)}
@@ -98,7 +107,6 @@ export default function Header({
 						) : (
 							<a href={LINKS.appInstall} className={accentLinkClass}>
 								{t("trial.hero")}
-								<span aria-hidden="true">→</span>
 							</a>
 						)}
 					</li>

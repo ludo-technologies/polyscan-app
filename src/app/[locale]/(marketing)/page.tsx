@@ -1,10 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import CommandBlock from "@/components/CommandBlock";
-import AuditPanel from "@/components/pyscn-bot/AuditPanel";
-import ConfigYaml from "@/components/pyscn-bot/ConfigYaml";
-import Reveal from "@/components/Reveal";
-import SectionHead from "@/components/SectionHead";
+import SampleReport from "@/components/pyscn-bot/SampleReport";
 import { Link } from "@/i18n/navigation";
 import { LINKS } from "@/lib/links";
 import { localizedAlternates } from "@/lib/localized-metadata";
@@ -12,32 +8,17 @@ import { isPyscnBotLoggedIn } from "@/lib/pyscn-bot-session";
 import { SITE_KEYWORDS } from "@/lib/seo";
 
 type FaqItem = { q: string; a: string };
-type CardItem = { id: string; title: string; body: string };
+type Item = { title: string; body: string };
+type SecurityItem = Item & { scope: string };
+type QualityItem = Item & { term: string };
 
-const rich = { strong: (chunks: React.ReactNode) => <strong>{chunks}</strong> };
+/* Example split behind the "142 findings, 6 recommendations" figure: which
+   of the 142 cells the agent kept. */
+const SIEVE_CELLS = 142;
+const SIEVE_KEPT = new Set([9, 31, 58, 77, 102, 126]);
 
-const coveredLanguages = [
-	"Python",
-	"TypeScript",
-	"JavaScript",
-	"Go",
-	"Rust",
-	"C++",
-];
-
-const engineCommands = [
-	{ label: "Python", command: "uvx pyscn@latest analyze ." },
-	{
-		label: "JavaScript / TypeScript / Go / Rust / C++",
-		command: "npx polyscan analyze .",
-	},
-];
-
-const chipClass =
-	"mb-3 inline-flex border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-[11px] font-bold tracking-wide text-[var(--text-label)]";
-
-const secondaryButtonClass =
-	"inline-flex justify-center rounded-md border border-[var(--brand-blue)] bg-white px-5 py-2.5 text-sm font-semibold text-[var(--brand-blue)] transition-colors hover:bg-[var(--brand-blue-light)]/40";
+const itemTitleClass = "text-lg font-bold leading-snug";
+const itemBodyClass = "mt-2 leading-[1.85] text-[var(--text-secondary)]";
 
 export async function generateMetadata({
 	params,
@@ -60,38 +41,15 @@ export async function generateMetadata({
 	};
 }
 
-function SignalCard({ index, item }: { index: number; item: CardItem }) {
-	return (
-		<article className="signal-card bg-[var(--bg-card)] p-7">
-			<div className="signal-visual" aria-hidden="true">
-				<span>{String(index + 1).padStart(2, "0")}</span>
-				<div className="signal-bars">
-					{[0, 1, 2, 3, 4, 5, 6, 7].map((bar) => (
-						<i
-							key={bar}
-							style={{
-								height: `${20 + ((bar * 19 + index * 13) % 70)}%`,
-							}}
-						/>
-					))}
-				</div>
-			</div>
-			<p className={chipClass}>{item.id}</p>
-			<h3 className="mb-1 text-lg font-semibold text-[var(--text-primary)]">
-				{item.title}
-			</h3>
-			<p className="text-sm leading-relaxed text-[var(--text-light)]">
-				{item.body}
-			</p>
-		</article>
-	);
-}
-
 export default async function Home() {
 	const t = await getTranslations();
 	const isLoggedIn = await isPyscnBotLoggedIn();
-	const agentSteps = t.raw("agent.steps") as CardItem[];
-	const checks = t.raw("checks.items") as CardItem[];
+	const heroTitle = t.raw("hero.title") as string[];
+	const outcomes = t.raw("outcomes.items") as Item[];
+	const securityItems = t.raw("security.items") as SecurityItem[];
+	const qualityItems = t.raw("quality.items") as QualityItem[];
+	const steps = t.raw("steps.items") as Item[];
+	const trustItems = t.raw("trust.items") as Item[];
 	const faqs = t.raw("faq.items") as FaqItem[];
 
 	const faqJsonLd = JSON.stringify({
@@ -139,473 +97,371 @@ export default async function Home() {
 				}
 				className={className}
 			>
-				{label} <span aria-hidden="true">→</span>
+				{label}
 			</a>
 		);
 	}
 
 	return (
-		<main className="landing-page relative flex min-h-screen flex-col items-center">
-			<Reveal>
-				<script
-					type="application/ld+json"
-					// biome-ignore lint/security/noDangerouslySetInnerHtml: structured data
-					dangerouslySetInnerHTML={{ __html: softwareJsonLd }}
-				/>
-				<script
-					type="application/ld+json"
-					// biome-ignore lint/security/noDangerouslySetInnerHtml: structured data
-					dangerouslySetInnerHTML={{ __html: faqJsonLd }}
-				/>
+		<main className="lp">
+			<script
+				type="application/ld+json"
+				// biome-ignore lint/security/noDangerouslySetInnerHtml: structured data
+				dangerouslySetInnerHTML={{ __html: softwareJsonLd }}
+			/>
+			<script
+				type="application/ld+json"
+				// biome-ignore lint/security/noDangerouslySetInnerHtml: structured data
+				dangerouslySetInnerHTML={{ __html: faqJsonLd }}
+			/>
 
-				<section
-					id="top"
-					className="home-hero relative z-10 w-full max-w-6xl px-4 pt-14 pb-16 sm:px-6 sm:pt-24 sm:pb-20"
-				>
-					<div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
-						<div className="hero-copy min-w-0">
-							<p className="hero-eyebrow">
-								<span /> {t("hero.eyebrow")}
-							</p>
-							<h1 className="type-display mb-6 text-[2rem] leading-[1.1] font-bold text-[var(--text-primary)] sm:text-5xl lg:text-[3.375rem]">
-								{t("hero.title")}
-								<br />
-								<span className="text-[var(--brand-blue)]">
-									{t("hero.titleHighlight")}
+			<section className="lp-hero">
+				<div className="lp-wrap grid items-center gap-12 pt-14 pb-16 sm:pt-20 sm:pb-24 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+					<div className="min-w-0">
+						<h1 className="lp-h1">
+							{heroTitle.map((phrase) => (
+								<span key={phrase} className="inline-block">
+									{phrase}
 								</span>
-							</h1>
-							<p className="mb-4 max-w-2xl leading-relaxed text-[var(--text-secondary)]">
-								{t.rich("hero.description", rich)}
-							</p>
-							<p className="mb-8 max-w-2xl leading-relaxed font-semibold text-[var(--text-primary)]">
-								{t("hero.freeNote")}
-							</p>
-							<div className="flex flex-wrap items-center gap-5">
-								<Cta
-									label={t("trial.hero")}
-									plan="free"
-									className="home-primary"
-								/>
-								<Link href="/pyscn-bot/how-it-works" className="home-text-link">
-									{t("nav.howItWorks")} <span aria-hidden="true">→</span>
-								</Link>
-							</div>
+							))}
+						</h1>
+						<p className="lp-lede">{t("hero.description")}</p>
+						<div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
+							<Cta label={t("trial.hero")} plan="free" className="lp-button" />
+							<Link href="/pyscn-bot/how-it-works" className="lp-link">
+								{t("hero.secondary")}
+							</Link>
 						</div>
-
-						<div className="hero-instrument min-w-0">
-							<div className="instrument-orbit" aria-hidden="true" />
-							<AuditPanel />
-						</div>
+						<p className="mt-5 text-sm text-[var(--text-secondary)]">
+							{t("hero.freeNote")}
+						</p>
 					</div>
-				</section>
+					<div className="mx-auto w-full max-w-xl min-w-0">
+						<SampleReport />
+					</div>
+				</div>
+			</section>
 
-				<div className="language-strip relative z-10 w-full">
-					<div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-4 px-4 py-6 sm:px-6">
-						<span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--text-muted)]">
-							{t("languageStrip.label")}
-						</span>
-						{coveredLanguages.map((language) => (
-							<span
-								key={language}
-								className="text-sm font-semibold tracking-tight text-[var(--text-secondary)]"
+			<section aria-labelledby="outcomes-title" className="lp-section">
+				<div className="lp-wrap">
+					<h2 id="outcomes-title" className="lp-h2">
+						{t("outcomes.title")}
+					</h2>
+					<div className="mt-12 grid gap-10 md:grid-cols-3 md:gap-0 md:divide-x md:divide-[var(--lp-rule)]">
+						{outcomes.map((item) => (
+							<div
+								key={item.title}
+								className="md:px-8 md:first:pl-0 md:last:pr-0"
 							>
-								{language}
-							</span>
+								<h3 className={itemTitleClass}>{item.title}</h3>
+								<p className={itemBodyClass}>{item.body}</p>
+							</div>
 						))}
 					</div>
 				</div>
+			</section>
 
-				<div className="relative z-10 w-full max-w-6xl px-4 pb-20 sm:px-6">
-					<section
-						data-reveal
-						id="agent"
-						aria-labelledby="agent-title"
-						className="mt-24 scroll-mt-24"
-					>
-						<SectionHead
-							id="agent-title"
-							eyebrow={t("agent.eyebrow")}
-							title={t("agent.title")}
-							lede={t("agent.lede")}
-						/>
-						<div className="grid gap-4 lg:grid-cols-3">
-							{agentSteps.map((step, index) => (
-								<SignalCard key={step.id} index={index} item={step} />
+			<section
+				id="security"
+				aria-labelledby="security-title"
+				className="lp-security lp-section scroll-mt-16"
+			>
+				<div className="lp-wrap grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+					<div>
+						<h2 id="security-title" className="lp-h2">
+							{t("security.title")}
+						</h2>
+						<p className="lp-lede">{t("security.lede")}</p>
+					</div>
+					<div>
+						<ul className="divide-y divide-white/20 border-y border-white/20">
+							{securityItems.map((item) => (
+								<li key={item.title} className="py-7">
+									<div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+										<h3 className="text-xl font-bold leading-snug">
+											{item.title}
+										</h3>
+										<span className="lp-scope text-[#c4cfdf]">
+											{item.scope}
+										</span>
+									</div>
+									<p className="mt-3 leading-[1.85] text-[#c4cfdf]">
+										{item.body}
+									</p>
+								</li>
 							))}
-						</div>
-						<p className="mt-8">
-							<Link href="/pyscn-bot/how-it-works" className="home-text-link">
-								{t("agent.link")} <span aria-hidden="true">→</span>
-							</Link>
+						</ul>
+						<p className="mt-5 text-sm leading-relaxed text-[#9fb0c8]">
+							{t("security.note")}
 						</p>
-					</section>
+					</div>
+				</div>
+			</section>
 
-					<section
-						data-reveal
-						aria-labelledby="diff-title"
-						className="mt-20 scroll-mt-24"
-					>
-						<SectionHead
-							id="diff-title"
-							eyebrow={t("diff.eyebrow")}
-							title={t("diff.title")}
-							lede={t("diff.subtitle")}
-						/>
-						<div className="grid gap-4 md:grid-cols-2">
-							<div className="analyzer-card bg-[var(--bg-subtle)] p-6 sm:p-8">
-								<h3 className="mb-5 font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
-									{t("diff.traditional._")}
-								</h3>
-								<ul className="space-y-3 text-[var(--text-secondary)]">
-									{(["1", "2", "3", "4"] as const).map((n) => (
-										<li key={n} className="flex items-start gap-3 text-sm">
-											<span
-												aria-hidden="true"
-												className="font-mono leading-5 text-[var(--text-dimmed)]"
-											>
-												−
-											</span>
-											<span className="leading-5">
-												{t(`diff.traditional.${n}`)}
-											</span>
-										</li>
-									))}
-								</ul>
-							</div>
-							<div className="analyzer-card card-accent bg-[var(--bg-card)] p-6 sm:p-8">
-								<h3 className="mb-5 font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--brand-blue)]">
-									{t("diff.pyscnBot._")}
-								</h3>
-								<ul className="space-y-3 text-[var(--text-primary)]">
-									{(["1", "2", "3", "4"] as const).map((n) => (
-										<li key={n} className="flex items-start gap-3 text-sm">
-											<span
-												aria-hidden="true"
-												className="font-mono font-bold leading-5 text-[var(--brand-blue)]"
-											>
-												+
-											</span>
-											<span className="leading-5">
-												{t.rich(`diff.pyscnBot.${n}`, rich)}
-											</span>
-										</li>
-									))}
-								</ul>
-							</div>
-						</div>
-					</section>
+			<section
+				id="quality"
+				aria-labelledby="quality-title"
+				className="lp-section scroll-mt-16"
+			>
+				<div className="lp-wrap">
+					<h2 id="quality-title" className="lp-h2">
+						{t("quality.title")}
+					</h2>
+					<p className="lp-lede">{t("quality.lede")}</p>
 
-					<section
-						data-reveal
-						id="features"
-						aria-labelledby="features-title"
-						className="mt-20 scroll-mt-24"
-					>
-						<SectionHead
-							id="features-title"
-							eyebrow={t("features.eyebrow")}
-							title={t("features.title")}
-						/>
-						<div className="mt-10 space-y-6">
-							<article className="analyzer-card grid gap-6 overflow-hidden bg-[var(--bg-card)] p-4 md:grid-cols-2 md:items-center">
-								<video
-									src="/pyscn-bot/pyscn-audit-demo.mp4"
-									poster="/pyscn-bot/pyscn-audit-demo-poster.jpg"
-									autoPlay
-									loop
-									muted
-									playsInline
-									preload="none"
-									className="w-full rounded-lg border border-[var(--border-subtle)] max-md:order-2"
-								/>
-								<div className="p-2 sm:p-4 max-md:order-1">
-									<p className={chipClass}>AUDIT</p>
-									<h3 className="mb-3 text-2xl font-bold text-[var(--text-primary)]">
-										{t("features.audit.title")}
-									</h3>
-									<p className="leading-relaxed text-[var(--text-secondary)]">
-										{t("features.audit.description")}
+					<div className="mt-12 border-t border-[var(--lp-ink)]">
+						<p className="hidden justify-end border-b border-[var(--lp-rule)] py-2 text-xs text-[var(--text-muted)] md:flex">
+							{t("quality.termLabel")}
+						</p>
+						<ul className="divide-y divide-[var(--lp-rule)] border-b border-[var(--lp-rule)]">
+							{qualityItems.map((item) => (
+								<li
+									key={item.title}
+									className="grid gap-x-8 gap-y-2 py-6 md:grid-cols-[15rem_1fr_10rem] md:items-baseline"
+								>
+									<h3 className={itemTitleClass}>{item.title}</h3>
+									<p className="leading-[1.85] text-[var(--text-secondary)]">
+										{item.body}
 									</p>
-								</div>
-							</article>
-
-							<article className="analyzer-card grid gap-6 overflow-hidden bg-[var(--bg-card)] p-4 md:grid-cols-2 md:items-center">
-								<div className="p-2 sm:p-4">
-									<p className={chipClass}>PR</p>
-									<h3 className="mb-3 text-2xl font-bold text-[var(--text-primary)]">
-										{t("features.pr.title")}
-									</h3>
-									<p className="leading-relaxed text-[var(--text-secondary)]">
-										{t("features.pr.description")}
+									<p className="text-sm text-[var(--text-muted)] md:text-right">
+										<span className="md:hidden">
+											{t("quality.termLabel")}:{" "}
+										</span>
+										{item.term}
 									</p>
-								</div>
-								{/* biome-ignore lint/performance/noImgElement: marketing asset ported as-is, not worth next/image tuning here */}
-								<img
-									src="/pyscn-bot/pyscn-pr-demo.png"
-									alt="PR Review Demo"
-									className="w-full rounded-lg border border-[var(--border-subtle)]"
-								/>
-							</article>
-
-							<article className="analyzer-card grid gap-6 overflow-hidden bg-[var(--bg-card)] p-4 md:grid-cols-2 md:items-center">
-								<div className="p-2 sm:p-4">
-									<p className={chipClass}>YAML</p>
-									<h3 className="mb-3 text-2xl font-bold text-[var(--text-primary)]">
-										{t("features.config.title")}
-									</h3>
-									<p className="mb-5 leading-relaxed text-[var(--text-secondary)]">
-										{t("features.config.description")}
-									</p>
-									<ul className="space-y-2 text-sm text-[var(--text-light)]">
-										{(
-											["option1", "option2", "option3", "option4"] as const
-										).map((o) => (
-											<li key={o} className="flex items-start gap-3">
-												<span
-													aria-hidden="true"
-													className="font-mono leading-5 text-[var(--reading-ok)]"
-												>
-													●
-												</span>
-												<span className="leading-5">
-													{t(`features.config.${o}`)}
-												</span>
-											</li>
-										))}
-									</ul>
-								</div>
-								<ConfigYaml className="h-full rounded-lg" />
-							</article>
-						</div>
-					</section>
-
-					<section
-						data-reveal
-						id="readings"
-						aria-labelledby="readings-title"
-						className="mt-20 scroll-mt-24"
-					>
-						<SectionHead
-							id="readings-title"
-							eyebrow={t("checks.eyebrow")}
-							title={t("checks.title")}
-							lede={t("checks.lede")}
-						/>
-						<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-							{checks.map((c, index) => (
-								<SignalCard key={c.id} index={index} item={c} />
+								</li>
 							))}
-							<a
-								href="#engine"
-								className="signal-summary flex flex-col justify-between p-7"
+						</ul>
+					</div>
+
+					<div className="mt-14 grid items-center gap-10 rounded-2xl bg-[var(--lp-wash)] p-7 sm:p-10 lg:grid-cols-2 lg:gap-16">
+						<div>
+							<h3 className="text-2xl font-black leading-snug">
+								{t("quality.filter.title")}
+							</h3>
+							<p className={itemBodyClass}>{t("quality.filter.body")}</p>
+						</div>
+						<figure>
+							<div className="lp-sieve" aria-hidden="true">
+								{Array.from({ length: SIEVE_CELLS }, (_, cell) => (
+									<i
+										// biome-ignore lint/suspicious/noArrayIndexKey: static decorative grid
+										key={cell}
+										className={SIEVE_KEPT.has(cell) ? "kept" : undefined}
+									/>
+								))}
+							</div>
+							<figcaption className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-1 text-sm">
+								<span className="text-[var(--text-secondary)]">
+									{t("quality.filter.before")}
+								</span>
+								<span className="font-bold text-[var(--brand-blue)]">
+									{t("quality.filter.after")}
+								</span>
+								<span className="text-xs text-[var(--text-muted)]">
+									{t("quality.filter.example")}
+								</span>
+							</figcaption>
+						</figure>
+					</div>
+				</div>
+			</section>
+
+			<section
+				aria-labelledby="steps-title"
+				className="lp-section border-t border-[var(--lp-rule)]"
+			>
+				<div className="lp-wrap">
+					<h2 id="steps-title" className="lp-h2">
+						{t("steps.title")}
+					</h2>
+					<ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-12">
+						{steps.map((step, i) => (
+							<li key={step.title}>
+								<span className="block border-b-2 border-[var(--lp-ink)] pb-3 text-5xl font-black leading-none text-[var(--brand-blue)]">
+									{i + 1}
+								</span>
+								<h3 className={`${itemTitleClass} mt-5`}>{step.title}</h3>
+								<p className={itemBodyClass}>{step.body}</p>
+							</li>
+						))}
+					</ol>
+				</div>
+			</section>
+
+			<section
+				aria-labelledby="trust-title"
+				className="lp-section bg-[var(--lp-wash)]"
+			>
+				<div className="lp-wrap">
+					<h2 id="trust-title" className="lp-h2">
+						{t("trust.title")}
+					</h2>
+					<div className="mt-12 grid gap-x-16 gap-y-10 md:grid-cols-2">
+						{trustItems.map((item) => (
+							<div
+								key={item.title}
+								className="border-t border-[var(--lp-ink)] pt-5"
 							>
-								<span className="font-mono text-xs uppercase tracking-widest">
-									{t("checks.summaryLabel")}
-								</span>
-								<span className="my-6 text-4xl font-bold tracking-tight">
-									{t("checks.summaryBig1")}
-									<br />
-									{t("checks.summaryBig2")}
-								</span>
-								<span className="text-sm">
-									{t("checks.summaryCta")} <span aria-hidden="true">↓</span>
-								</span>
-							</a>
-						</div>
-					</section>
+								<h3 className={itemTitleClass}>{item.title}</h3>
+								<p className={itemBodyClass}>{item.body}</p>
+							</div>
+						))}
+					</div>
+					<p className="mt-10">
+						<Link href="/pyscn-bot/privacy" className="lp-link">
+							{t("trust.link")}
+						</Link>
+					</p>
+				</div>
+			</section>
 
-					<section
-						data-reveal
-						id="engine"
-						aria-labelledby="engine-title"
-						className="mt-20 scroll-mt-24"
-					>
-						<SectionHead
-							id="engine-title"
-							eyebrow={t("engine.eyebrow")}
-							title={t("engine.title")}
-							lede={t("engine.body")}
-						/>
-						<div className="grid gap-4 md:grid-cols-2">
-							{engineCommands.map((c) => (
-								<CommandBlock key={c.command} {...c} />
-							))}
+			<section
+				id="pricing"
+				aria-labelledby="pricing-title"
+				className="lp-section scroll-mt-16"
+			>
+				<div className="lp-wrap">
+					<h2 id="pricing-title" className="lp-h2">
+						{t("pricing.title")}
+					</h2>
+					<p className="lp-lede">{t("pricing.subtitle")}</p>
+					<div className="mt-12 grid max-w-4xl gap-6 md:grid-cols-2">
+						<div className="flex flex-col rounded-2xl border border-[var(--lp-rule)] p-7 sm:p-9">
+							<h3 className="text-lg font-bold">{t("pricing.free._")}</h3>
+							<p className="mt-3 flex items-baseline gap-1.5">
+								<span className="text-5xl font-black">$0</span>
+								<span className="text-[var(--text-muted)]">
+									{t("pricing.pro.unit")}
+								</span>
+							</p>
+							<ul className="mt-7 mb-9 flex-grow space-y-3 border-t border-[var(--lp-rule)] pt-7">
+								{(["feature1", "feature2", "feature3"] as const).map((f) => (
+									<li key={f} className="leading-relaxed">
+										{t(`pricing.free.${f}`)}
+									</li>
+								))}
+							</ul>
+							<Cta
+								label={t("pricing.free.cta")}
+								plan="free"
+								className="lp-button lp-button-quiet"
+							/>
 						</div>
-						<div className="mt-8 flex flex-wrap gap-6">
+
+						<div className="flex flex-col rounded-2xl border-2 border-[var(--lp-ink)] p-7 sm:p-9">
+							<div className="flex items-baseline justify-between gap-3">
+								<h3 className="text-lg font-bold">{t("pricing.pro._")}</h3>
+								<span className="text-sm font-bold text-[var(--brand-blue)]">
+									{t("trial.badge")}
+								</span>
+							</div>
+							<p className="mt-3 flex items-baseline gap-1.5">
+								<span className="text-5xl font-black">
+									{t("pricing.pro.price")}
+								</span>
+								<span className="text-[var(--text-muted)]">
+									{t("pricing.pro.unit")}
+								</span>
+							</p>
+							<ul className="mt-7 mb-9 flex-grow space-y-3 border-t border-[var(--lp-rule)] pt-7">
+								{(
+									["feature1", "feature2", "feature3", "feature4"] as const
+								).map((f) => (
+									<li key={f} className="leading-relaxed">
+										{t(`pricing.pro.${f}`)}
+									</li>
+								))}
+							</ul>
+							<Cta
+								label={t("pricing.pro.cta.button")}
+								plan="pro"
+								className="lp-button"
+							/>
+							{!isLoggedIn && (
+								<p className="mt-3 text-center text-sm text-[var(--text-muted)]">
+									{t("pricing.pro.cta._")}
+								</p>
+							)}
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section
+				aria-labelledby="engineers-title"
+				className="border-y border-[var(--lp-rule)] py-12"
+			>
+				<div className="lp-wrap grid gap-6 md:grid-cols-[15rem_1fr] md:gap-8">
+					<h2 id="engineers-title" className="text-xl font-black">
+						{t("engineers.title")}
+					</h2>
+					<div>
+						<p className="max-w-[44em] leading-[1.85] text-[var(--text-secondary)]">
+							{t("engineers.body")}
+						</p>
+						<p className="mt-5 flex flex-wrap gap-x-8 gap-y-3">
+							<Link href="/pyscn-bot/how-it-works" className="lp-link">
+								{t("engineers.howItWorks")}
+							</Link>
 							<a
 								href={LINKS.docs}
 								target="_blank"
 								rel="noopener noreferrer"
-								className="home-text-link"
+								className="lp-link"
 							>
-								{t("engine.docs")} <span aria-hidden="true">↗</span>
+								{t("engineers.docs")}
 							</a>
 							<a
 								href={LINKS.monorepo}
 								target="_blank"
 								rel="noopener noreferrer"
-								className="home-text-link"
+								className="lp-link"
 							>
-								{t("engine.source")} <span aria-hidden="true">↗</span>
+								{t("engineers.source")}
 							</a>
-						</div>
-					</section>
-
-					<section
-						data-reveal
-						id="pricing"
-						aria-labelledby="pricing-title"
-						className="mt-20 scroll-mt-24"
-					>
-						<SectionHead
-							id="pricing-title"
-							eyebrow={t("pricing.eyebrow")}
-							title={t("pricing.title")}
-							lede={t("pricing.subtitle")}
-						/>
-						<div className="grid max-w-3xl gap-4 md:grid-cols-2">
-							<div className="analyzer-card flex flex-col bg-[var(--bg-card)] p-6 sm:p-8">
-								<h3 className="mb-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--text-muted)]">
-									{t("pricing.free._")}
-								</h3>
-								<div className="mb-6 flex items-baseline gap-1">
-									<span className="font-mono text-4xl font-bold text-[var(--text-primary)]">
-										$0
-									</span>
-									<span className="font-mono text-sm text-[var(--text-muted)]">
-										/month
-									</span>
-								</div>
-								<ul className="mb-8 flex-grow space-y-3">
-									{(["feature1", "feature2", "feature3"] as const).map((f) => (
-										<li
-											key={f}
-											className="flex items-start gap-3 text-sm text-[var(--text-light)]"
-										>
-											<span
-												aria-hidden="true"
-												className="font-mono leading-5 text-[var(--reading-ok)]"
-											>
-												●
-											</span>
-											<span className="leading-5">
-												{t(`pricing.free.${f}`)}
-											</span>
-										</li>
-									))}
-								</ul>
-								<Cta
-									label={t("pricing.free.cta")}
-									plan="free"
-									className={secondaryButtonClass}
-								/>
-							</div>
-
-							<div className="analyzer-card card-accent flex flex-col bg-[var(--bg-card)] p-6 sm:p-8">
-								<div className="mb-2 flex items-baseline justify-between gap-3">
-									<h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--brand-blue)]">
-										{t("pricing.pro._")}
-									</h3>
-									<span className="border border-[var(--border-subtle)] bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-[10px] uppercase tracking-wide text-[var(--text-label)]">
-										{t("trial.badge")}
-									</span>
-								</div>
-								<div className="mb-6 flex items-baseline gap-1">
-									<span className="font-mono text-4xl font-bold text-[var(--text-primary)]">
-										{t("pricing.pro.price")}
-									</span>
-									<span className="font-mono text-sm text-[var(--text-muted)]">
-										{t("pricing.pro.unit")}
-									</span>
-								</div>
-								<ul className="mb-8 flex-grow space-y-3">
-									{(
-										["feature1", "feature2", "feature3", "feature4"] as const
-									).map((f) => (
-										<li
-											key={f}
-											className="flex items-start gap-3 text-sm text-[var(--text-light)]"
-										>
-											<span
-												aria-hidden="true"
-												className="font-mono font-bold leading-5 text-[var(--brand-blue)]"
-											>
-												+
-											</span>
-											<span className="leading-5">{t(`pricing.pro.${f}`)}</span>
-										</li>
-									))}
-								</ul>
-								<Cta
-									label={t("pricing.pro.cta.button")}
-									plan="pro"
-									className="home-primary justify-center"
-								/>
-								{!isLoggedIn && (
-									<p className="mt-2 text-center font-mono text-xs text-[var(--text-muted)]">
-										{t("pricing.pro.cta._")}
-									</p>
-								)}
-							</div>
-						</div>
-					</section>
-
-					<section
-						data-reveal
-						id="faq"
-						aria-labelledby="faq-title"
-						className="mt-20 scroll-mt-24"
-					>
-						<SectionHead
-							id="faq-title"
-							eyebrow={t("faq.eyebrow")}
-							title={t("faq.title")}
-						/>
-						<div className="border border-[var(--border-light)] bg-[var(--bg-card)]">
-							{faqs.map(({ q, a }) => (
-								<details
-									key={q}
-									className="group border-b border-[var(--border-subtle)] p-5 last:border-b-0 open:bg-[var(--bg-subtle)]"
-								>
-									<summary className="cursor-pointer list-none text-base font-semibold text-[var(--text-primary)]">
-										<span className="mr-3 font-mono text-sm text-[var(--brand-blue)]">
-											Q
-										</span>
-										{q}
-									</summary>
-									<p className="mt-3 pl-6 text-sm leading-relaxed text-[var(--text-light)]">
-										{a}
-									</p>
-								</details>
-							))}
-						</div>
-					</section>
-
-					<section
-						data-reveal
-						className="closing-panel mt-24 border border-[var(--border-light)] bg-[var(--bg-card)] p-8 sm:p-12"
-					>
-						<div className="border-b border-[var(--border-subtle)] pb-4">
-							<p className="font-mono text-[11px] uppercase tracking-[0.25em] text-[var(--text-muted)]">
-								{t("cta.eyebrow")}
-							</p>
-						</div>
-						<div className="pt-6">
-							<h2 className="type-display mb-3 text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
-								{t("cta.title")}
-							</h2>
-							<p className="mb-6 max-w-xl text-[var(--text-secondary)]">
-								{t("cta.description")}
-							</p>
-							<Cta
-								label={t("cta.button")}
-								plan="free"
-								className="home-primary"
-							/>
-						</div>
-					</section>
+						</p>
+					</div>
 				</div>
-			</Reveal>
+			</section>
+
+			<section
+				id="faq"
+				aria-labelledby="faq-title"
+				className="lp-section scroll-mt-16"
+			>
+				<div className="lp-wrap grid gap-8 md:grid-cols-[15rem_1fr]">
+					<h2 id="faq-title" className="lp-h2">
+						{t("faq.title")}
+					</h2>
+					<div className="lp-faq divide-y divide-[var(--lp-rule)] border-y border-[var(--lp-rule)]">
+						{faqs.map(({ q, a }) => (
+							<details key={q}>
+								<summary>{q}</summary>
+								<p className="max-w-[44em] pb-6 leading-[1.85] text-[var(--text-secondary)]">
+									{a}
+								</p>
+							</details>
+						))}
+					</div>
+				</div>
+			</section>
+
+			<section className="bg-[var(--brand-blue)] py-16 text-white sm:py-20">
+				<div className="lp-wrap flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+					<div>
+						<h2 className="lp-h2">{t("cta.title")}</h2>
+						<p className="mt-4 max-w-[40em] leading-[1.85] text-white/85">
+							{t("cta.description")}
+						</p>
+					</div>
+					<Cta
+						label={t("cta.button")}
+						plan="free"
+						className="lp-button shrink-0 !bg-white !text-[var(--brand-blue)] hover:!bg-[var(--lp-wash)]"
+					/>
+				</div>
+			</section>
 		</main>
 	);
 }
