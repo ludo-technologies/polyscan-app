@@ -37,9 +37,6 @@ export interface BotStructuredRecommendation {
 	recommendation?: string;
 	suggestedAction?: string;
 	confidence?: number;
-	status?: string;
-	owner?: string;
-	dueDate?: string;
 }
 
 export type BotRecommendation = string | BotStructuredRecommendation;
@@ -47,6 +44,8 @@ export type BotRecommendation = string | BotStructuredRecommendation;
 /**
  * One stored finding. The backend marshals entity.AuditIssue without json
  * tags, so the keys are capitalized; the lowercase variants cover older rows.
+ * FirstSeenAt is when an audit first reported the finding: the backend
+ * carries it from one report to the next for as long as the finding stays.
  */
 export interface BotIssue {
 	ruleId?: string;
@@ -57,9 +56,7 @@ export interface BotIssue {
 	recommendation?: string;
 	suggestedAction?: string;
 	confidence?: number;
-	status?: string;
-	owner?: string;
-	dueDate?: string;
+	FirstSeenAt: string;
 	File?: string;
 	Line?: number;
 	EndLine?: number;
@@ -82,9 +79,8 @@ export interface EnterpriseRecommendation {
 	severity: RecommendationSeverity;
 	category: RecommendationCategory;
 	suggestedAction: string;
-	status: string;
-	owner: string;
-	dueDate: string;
+	/** Findings only: the LLM's advice names no finding that could be dated. */
+	dueDate?: string;
 	ruleId?: string;
 	confidence?: number;
 }
@@ -156,8 +152,6 @@ export interface ExecutiveRiskItem {
 	title: string;
 	repo: string;
 	dueDate: string;
-	status: string;
-	owner: string;
 }
 
 export type ExecutiveActionKind =
@@ -168,7 +162,6 @@ export type ExecutiveActionKind =
 	| "maintain_weekly_cadence";
 
 export interface ExecutiveActionItem {
-	owner: string;
 	dueDate: string;
 	kind: ExecutiveActionKind;
 	params?: {

@@ -12,9 +12,7 @@ interface EnterpriseRecommendationSource {
 	recommendations?: BotRecommendation[] | null;
 }
 
-interface RecommendationTransformOptions {
-	now?: Date;
-}
+type SlaDays = Record<RecommendationSeverity, number>;
 
 const CATEGORY_RULES: Array<{
 	category: RecommendationCategory;
@@ -326,46 +324,15 @@ function toDateString(date: Date): string {
 	return `${year}-${month}-${day}`;
 }
 
-function formatDueDate(daysToAdd: number, now: Date): string {
-	const dueDate = new Date(now);
-	dueDate.setDate(dueDate.getDate() + daysToAdd);
-	return toDateString(dueDate);
-}
-
-function getDueDateBySeverity(
-	severity: RecommendationSeverity,
-	now: Date,
-): string {
-	switch (severity) {
-		case "critical":
-			return formatDueDate(3, now);
-		case "high":
-			return formatDueDate(7, now);
-		case "medium":
-			return formatDueDate(14, now);
-		case "low":
-			return formatDueDate(30, now);
+/* A finding is due its severity's SLA days after the audit that first
+   reported it. */
+function toDueDate(firstSeenAt: string, slaDays: number): string {
+	const due = new Date(firstSeenAt);
+	if (Number.isNaN(due.getTime())) {
+		throw new Error(`Finding without a valid FirstSeenAt: "${firstSeenAt}"`);
 	}
-}
-
-function toDueDate(
-	value: unknown,
-	fallbackSeverity: RecommendationSeverity,
-	now: Date,
-): string {
-	if (typeof value === "string") {
-		const normalized = value.trim();
-		const datePrefix = normalized.match(/^(\d{4}-\d{2}-\d{2})(?:$|T)/);
-		if (datePrefix) {
-			return datePrefix[1];
-		}
-
-		const parsedTime = Date.parse(normalized);
-		if (!Number.isNaN(parsedTime)) {
-			return toDateString(new Date(parsedTime));
-		}
-	}
-	return getDueDateBySeverity(fallbackSeverity, now);
+	due.setDate(due.getDate() + slaDays);
+	return toDateString(due);
 }
 
 function toTitle(text: string): string {
@@ -415,7 +382,7 @@ const SCANNER_FINDINGS: Record<
 function fromIssue(
 	issue: BotIssue,
 	index: number,
-	now: Date,
+	slaDays: SlaDays,
 ): EnterpriseRecommendation | null {
 	const description = getFirstString(issue.Description, issue.description);
 	const scanner = SCANNER_FINDINGS[issue.Type ?? issue.type ?? ""];
@@ -446,8 +413,6 @@ function fromIssue(
 		scanner?.action,
 		ACTION_BY_CATEGORY[category],
 	);
-	const status = getFirstString(issue.status, "New") ?? "New";
-	const owner = getFirstString(issue.owner, "Unassigned") ?? "Unassigned";
 	const ruleId = getFirstString(issue.ruleId);
 	const confidence =
 		typeof issue.confidence === "number" && Number.isFinite(issue.confidence)
@@ -463,9 +428,7 @@ function fromIssue(
 		severity,
 		category,
 		suggestedAction: suggestedAction ?? ACTION_BY_CATEGORY[category],
-		status,
-		owner,
-		dueDate: toDueDate(issue.dueDate, severity, now),
+		dueDate: toDueDate(issue.FirstSeenAt, slaDays[severity]),
 		ruleId: ruleId ?? undefined,
 		confidence,
 	};
@@ -474,7 +437,6 @@ function fromIssue(
 function fromRecommendation(
 	recommendation: BotRecommendation,
 	index: number,
-	now: Date,
 ): EnterpriseRecommendation | null {
 	if (typeof recommendation === "string") {
 		const normalized = recommendation.trim();
@@ -491,9 +453,6 @@ function fromRecommendation(
 			severity,
 			category,
 			suggestedAction: ACTION_BY_CATEGORY[category],
-			status: "New",
-			owner: "Unassigned",
-			dueDate: getDueDateBySeverity(severity, now),
 		};
 	}
 
@@ -533,9 +492,6 @@ function fromRecommendation(
 		suggestedAction:
 			getFirstString(structured.suggestedAction, structured.recommendation) ??
 			ACTION_BY_CATEGORY[category],
-		status: getFirstString(structured.status, "New") ?? "New",
-		owner: getFirstString(structured.owner, "Unassigned") ?? "Unassigned",
-		dueDate: toDueDate(structured.dueDate, severity, now),
 		ruleId: ruleId ?? undefined,
 		confidence,
 	};
@@ -543,16 +499,15 @@ function fromRecommendation(
 
 export function toEnterpriseRecommendations(
 	source: EnterpriseRecommendationSource | BotRecommendation[],
-	options: RecommendationTransformOptions = {},
+	slaDays: SlaDays,
 ): EnterpriseRecommendation[] {
 	const normalized = Array.isArray(source)
 		? { recommendations: source }
 		: source;
-	const now = options.now ?? new Date();
 
 	const issues = Array.isArray(normalized.issues) ? normalized.issues : [];
 	const fromIssues = issues
-		.map((issue, index) => fromIssue(issue, index, now))
+		.map((issue, index) => fromIssue(issue, index, slaDays))
 		.filter(
 			(recommendation): recommendation is EnterpriseRecommendation =>
 				recommendation !== null,
@@ -562,9 +517,7 @@ export function toEnterpriseRecommendations(
 		? normalized.recommendations
 		: [];
 	const fromRecommendations = recommendations
-		.map((recommendation, index) =>
-			fromRecommendation(recommendation, index, now),
-		)
+		.map((recommendation, index) => fromRecommendation(recommendation, index))
 		.filter(
 			(recommendation): recommendation is EnterpriseRecommendation =>
 				recommendation !== null,

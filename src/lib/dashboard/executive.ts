@@ -16,15 +16,6 @@ import type {
  * report and from where each one stood 30 days earlier.
  */
 
-const CLOSED_STATUS_SET = new Set([
-	"done",
-	"closed",
-	"resolved",
-	"mitigated",
-	"complete",
-	"completed",
-]);
-
 const SEVERITY_SORT_ORDER: Record<RecommendationSeverity, number> = {
 	critical: 0,
 	high: 1,
@@ -60,23 +51,6 @@ function roundToOneDecimal(value: number): number {
 	return Math.round(value * 10) / 10;
 }
 
-function isClosedStatus(status: string): boolean {
-	return CLOSED_STATUS_SET.has(status.trim().toLowerCase());
-}
-
-function parseDateOrFallback(value: string, fallback: string): string {
-	const normalized = value.trim();
-	const match = normalized.match(/^(\d{4}-\d{2}-\d{2})/);
-	if (match) {
-		return match[1];
-	}
-	const parsed = Date.parse(normalized);
-	if (Number.isNaN(parsed)) {
-		return fallback;
-	}
-	return toDateString(new Date(parsed));
-}
-
 function buildPriorityActions(
 	openRisks: ExecutiveRiskItem[],
 	overdueRisks: ExecutiveRiskItem[],
@@ -86,8 +60,6 @@ function buildPriorityActions(
 	now: Date,
 ): ExecutiveActionItem[] {
 	const actions: ExecutiveActionItem[] = [];
-	const actionableOwner = (items: ExecutiveRiskItem[]): string =>
-		items.find((item) => item.owner !== "Unassigned")?.owner ?? "Unassigned";
 	const earliestDue = (items: ExecutiveRiskItem[]): string =>
 		items.map((item) => item.dueDate).sort()[0];
 
@@ -96,7 +68,6 @@ function buildPriorityActions(
 	);
 	if (criticalOverdue.length > 0) {
 		actions.push({
-			owner: actionableOwner(criticalOverdue),
 			dueDate: earliestDue(criticalOverdue),
 			kind: "resolve_critical_overdue",
 			params: { count: criticalOverdue.length },
@@ -106,7 +77,6 @@ function buildPriorityActions(
 	const highOverdue = overdueRisks.filter((item) => item.severity === "high");
 	if (highOverdue.length > 0) {
 		actions.push({
-			owner: actionableOwner(highOverdue),
 			dueDate: earliestDue(highOverdue),
 			kind: "burn_down_high_overdue",
 			params: { count: highOverdue.length },
@@ -115,7 +85,6 @@ function buildPriorityActions(
 
 	if (slaComplianceRate < slaComplianceTarget) {
 		actions.push({
-			owner: "Unassigned",
 			dueDate: toDateString(addDays(now, SLA_RECOVERY_DAYS)),
 			kind: "recover_sla_compliance",
 			params: {
@@ -128,7 +97,6 @@ function buildPriorityActions(
 	if (actions.length === 0 && openRisks.length > 0) {
 		const topRisk = openRisks[0];
 		actions.push({
-			owner: topRisk.owner,
 			dueDate: topRisk.dueDate,
 			kind: "mitigate_top_open_risk",
 			params: { repo: topRisk.repo, severity: topRisk.severity },
@@ -137,7 +105,6 @@ function buildPriorityActions(
 
 	if (actions.length === 0) {
 		actions.push({
-			owner: "Unassigned",
 			dueDate: toDateString(addDays(now, CADENCE_DAYS)),
 			kind: "maintain_weekly_cadence",
 		});
@@ -163,11 +130,15 @@ export function buildExecutiveSummary(
 	for (const report of reports.latest) {
 		const recommendations = toEnterpriseRecommendations(
 			{ issues: report.issues, recommendations: report.recommendations },
-			{ now },
+			settings.kpi.slaDays,
 		);
 
 		for (const recommendation of recommendations) {
-			const dueDate = parseDateOrFallback(recommendation.dueDate, today);
+			// The LLM's advice has no due date: it is not an SLA item.
+			const { dueDate } = recommendation;
+			if (dueDate === undefined) {
+				continue;
+			}
 			const riskKey = `${report.repoName}:${recommendation.id}:${recommendation.title}:${dueDate}`;
 			if (seenRiskKeys.has(riskKey)) {
 				continue;
@@ -181,26 +152,22 @@ export function buildExecutiveSummary(
 				title: recommendation.title,
 				repo: report.repoName,
 				dueDate,
-				status: recommendation.status,
-				owner: recommendation.owner,
 			});
 		}
 	}
 
-	const openRisks = risks
-		.filter((risk) => !isClosedStatus(risk.status))
-		.sort((a, b) => {
-			const bySeverity =
-				SEVERITY_SORT_ORDER[a.severity] - SEVERITY_SORT_ORDER[b.severity];
-			if (bySeverity !== 0) {
-				return bySeverity;
-			}
-			const byDueDate = a.dueDate.localeCompare(b.dueDate);
-			if (byDueDate !== 0) {
-				return byDueDate;
-			}
-			return a.id.localeCompare(b.id);
-		});
+	const openRisks = risks.sort((a, b) => {
+		const bySeverity =
+			SEVERITY_SORT_ORDER[a.severity] - SEVERITY_SORT_ORDER[b.severity];
+		if (bySeverity !== 0) {
+			return bySeverity;
+		}
+		const byDueDate = a.dueDate.localeCompare(b.dueDate);
+		if (byDueDate !== 0) {
+			return byDueDate;
+		}
+		return a.id.localeCompare(b.id);
+	});
 
 	const overdueRisks = openRisks.filter((risk) => risk.dueDate < today);
 

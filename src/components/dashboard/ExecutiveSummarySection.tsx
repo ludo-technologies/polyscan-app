@@ -160,6 +160,7 @@ export default function ExecutiveSummarySection({
 					label={t("overdueItems")}
 					value={String(summary.kpis.overdueCount)}
 					status={status.kpis.overdueItems}
+					caption={t("asOfLatestAudit")}
 				/>
 				<KpiTile
 					label={t("criticalOpen")}
@@ -209,7 +210,6 @@ export default function ExecutiveSummarySection({
 										{risk.title}
 									</p>
 									<p className="mt-2 tabular-nums text-xs text-[var(--text-muted)]">
-										{t("status")}: {risk.status} · {t("owner")}: {risk.owner} ·{" "}
 										{t("due")}: {risk.dueDate}
 									</p>
 								</li>
@@ -242,7 +242,7 @@ export default function ExecutiveSummarySection({
 											{item.reason}
 										</p>
 										<p className="mt-2 tabular-nums text-xs text-[var(--text-muted)]">
-											{t("owner")}: {item.owner} · {t("due")}: {item.dueDate}
+											{t("due")}: {item.dueDate}
 										</p>
 									</div>
 								</li>

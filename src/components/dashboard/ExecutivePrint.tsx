@@ -52,6 +52,7 @@ export default function ExecutivePrint({
 			label: t("overdueItems"),
 			value: String(summary.kpis.overdueCount),
 			status: status.kpis.overdueItems,
+			caption: t("asOfLatestAudit"),
 		},
 		{
 			label: t("criticalOpen"),
@@ -157,24 +158,17 @@ export default function ExecutivePrint({
 						<table className="w-full border border-[var(--border-subtle)] text-left text-sm">
 							<thead className="bg-[var(--bg-subtle)] text-xs font-medium text-[var(--text-muted)]">
 								<tr>
-									{(
-										[
-											"category",
-											"severity",
-											"status",
-											"repository",
-											"owner",
-											"due",
-										] as const
-									).map((key) => (
-										<th
-											key={key}
-											scope="col"
-											className={`${cellClass} font-normal`}
-										>
-											{t(key)}
-										</th>
-									))}
+									{(["category", "severity", "repository", "due"] as const).map(
+										(key) => (
+											<th
+												key={key}
+												scope="col"
+												className={`${cellClass} font-normal`}
+											>
+												{t(key)}
+											</th>
+										),
+									)}
 								</tr>
 							</thead>
 							<tbody>
@@ -182,11 +176,9 @@ export default function ExecutivePrint({
 									<tr key={`${risk.repo}:${risk.id}`}>
 										<td className={cellClass}>{risk.category}</td>
 										<td className={cellClass}>{t(risk.severity)}</td>
-										<td className={cellClass}>{risk.status}</td>
 										<td className={`${cellClass} tabular-nums text-xs`}>
 											{risk.repo}
 										</td>
-										<td className={cellClass}>{risk.owner}</td>
 										<td className={`${cellClass} tabular-nums text-xs`}>
 											{risk.dueDate}
 										</td>
@@ -214,7 +206,7 @@ export default function ExecutivePrint({
 										{t("reason")}: {item.reason}
 									</p>
 									<p className="tabular-nums text-xs text-[var(--text-muted)]">
-										{t("owner")}: {item.owner} · {t("due")}: {item.dueDate}
+										{t("due")}: {item.dueDate}
 									</p>
 								</li>
 							))}
