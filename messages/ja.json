@@ -372,6 +372,12 @@
 		"bars": ["セキュリティ", "複雑さ", "重複", "使われていないコード"],
 		"trend": "直近8回の推移"
 	},
+	"demo": {
+		"title": "動画で見るPolyscan。",
+		"lede": "診断レポートと組織向けダッシュボードを、約1分で紹介します（音声なし）。",
+		"src": "/pyscn-bot/polyscan-demo-ja.mp4",
+		"poster": "/pyscn-bot/polyscan-demo-ja-poster.jpg"
+	},
 	"outcomes": {
 		"title": "コードを読まなくても、状態がわかる。",
 		"items": [
