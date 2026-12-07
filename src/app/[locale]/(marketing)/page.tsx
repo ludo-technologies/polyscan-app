@@ -151,6 +151,30 @@ export default async function Home() {
 				</div>
 			</section>
 
+			{/* The demo video exists only in the languages that have its copy. */}
+			{t.has("demo.title") && (
+				<section
+					aria-labelledby="demo-title"
+					className="lp-section border-b border-[var(--lp-rule)]"
+				>
+					<div className="lp-wrap">
+						<h2 id="demo-title" className="lp-h2">
+							{t("demo.title")}
+						</h2>
+						<p className="lp-lede">{t("demo.lede")}</p>
+						{/* biome-ignore lint/a11y/useMediaCaption: silent video, the captions are part of the picture */}
+						<video
+							className="mt-10 aspect-video w-full rounded-2xl border border-[var(--lp-rule)] bg-[var(--lp-ink)]"
+							controls
+							playsInline
+							preload="none"
+							poster={t("demo.poster")}
+							src={t("demo.src")}
+						/>
+					</div>
+				</section>
+			)}
+
 			<section aria-labelledby="outcomes-title" className="lp-section">
 				<div className="lp-wrap">
 					<h2 id="outcomes-title" className="lp-h2">
