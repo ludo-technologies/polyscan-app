@@ -1,26 +1,34 @@
 import { describe, expect, it } from "vitest";
 import { toEnterpriseRecommendations } from "./recommendations";
 
+const SLA_DAYS = { critical: 3, high: 7, medium: 14, low: 30 };
+const FirstSeenAt = "2026-10-01T09:00:00Z";
+
 describe("toEnterpriseRecommendations", () => {
 	it("files the backend's scanner findings under Security with a readable title", () => {
-		const [secret, dependency] = toEnterpriseRecommendations({
-			issues: [
-				{
-					Type: "secret",
-					Severity: "critical",
-					File: "config/settings.py",
-					Line: 36,
-					Description: "generic-api-key",
-				},
-				{
-					Type: "vulnerable_dependency",
-					Severity: "high",
-					File: "requirements.txt",
-					Description: "django 2.2.1",
-				},
-			],
-			recommendations: [],
-		});
+		const [secret, dependency] = toEnterpriseRecommendations(
+			{
+				issues: [
+					{
+						Type: "secret",
+						Severity: "critical",
+						File: "config/settings.py",
+						Line: 36,
+						Description: "generic-api-key",
+						FirstSeenAt,
+					},
+					{
+						Type: "vulnerable_dependency",
+						Severity: "high",
+						File: "requirements.txt",
+						Description: "django 2.2.1",
+						FirstSeenAt,
+					},
+				],
+				recommendations: [],
+			},
+			SLA_DAYS,
+		);
 
 		expect(secret).toMatchObject({
 			category: "Security",
@@ -36,19 +44,62 @@ describe("toEnterpriseRecommendations", () => {
 	});
 
 	it("maps the backend's quality issue types to their categories", () => {
-		const categories = toEnterpriseRecommendations({
-			issues: [
-				{ Type: "clone", Description: "87% similar blocks" },
-				{ Type: "circular_dependency", Description: "a imports b imports a" },
-				{ Type: "arch_violation", Description: "ui reaches into storage" },
-			],
-			recommendations: [],
-		}).map((r) => r.category);
+		const categories = toEnterpriseRecommendations(
+			{
+				issues: [
+					{ Type: "clone", Description: "87% similar blocks", FirstSeenAt },
+					{
+						Type: "circular_dependency",
+						Description: "a imports b imports a",
+						FirstSeenAt,
+					},
+					{
+						Type: "arch_violation",
+						Description: "ui reaches into storage",
+						FirstSeenAt,
+					},
+				],
+				recommendations: [],
+			},
+			SLA_DAYS,
+		).map((r) => r.category);
 
 		expect(categories.sort()).toEqual([
 			"Architecture",
 			"Dependency",
 			"Duplication",
 		]);
+	});
+
+	it("dates a finding from the audit that first reported it, and leaves LLM advice undated", () => {
+		const [finding, advice] = toEnterpriseRecommendations(
+			{
+				issues: [
+					{
+						Type: "complexity",
+						Severity: "high",
+						File: "app/views.py",
+						Description: "render",
+						FirstSeenAt,
+					},
+				],
+				recommendations: ["Add unit tests around the payment path"],
+			},
+			SLA_DAYS,
+		);
+
+		expect(finding.dueDate).toBe("2026-10-08");
+		expect(advice.dueDate).toBeUndefined();
+	});
+
+	it("rejects a finding the backend did not date", () => {
+		expect(() =>
+			toEnterpriseRecommendations(
+				{
+					issues: [{ Type: "clone", Description: "x", FirstSeenAt: "" }],
+				},
+				SLA_DAYS,
+			),
+		).toThrow("FirstSeenAt");
 	});
 });

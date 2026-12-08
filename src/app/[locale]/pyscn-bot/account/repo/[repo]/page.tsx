@@ -12,8 +12,9 @@ import RecommendationList from "@/components/dashboard/RecommendationList";
 import ScoreCard from "@/components/dashboard/ScoreCard";
 import TrendChart from "@/components/dashboard/TrendChart";
 import { Link } from "@/i18n/navigation";
-import { getRepository } from "@/lib/dashboard/api";
+import { getAccount, getRepository } from "@/lib/dashboard/api";
 import { toEnterpriseRecommendations } from "@/lib/dashboard/recommendations";
+import { getOrgDashboardSettings } from "@/lib/dashboard/settings";
 
 type Params = Promise<{ repo: string }>;
 
@@ -33,15 +34,18 @@ export async function generateMetadata({
    queue. */
 export default async function RepositoryPage({ params }: { params: Params }) {
 	const { repo } = await params;
-	const { report, history } = await getRepository(decodeURIComponent(repo));
+	const [account, { report, history }] = await Promise.all([
+		getAccount(),
+		getRepository(decodeURIComponent(repo)),
+	]);
 	const t = await getTranslations("dashboard");
 	const format = await getFormatter();
 	const formatDate = (iso: string) =>
 		format.dateTime(new Date(iso), { dateStyle: "medium" });
-	const recommendations = toEnterpriseRecommendations({
-		issues: report.issues,
-		recommendations: report.recommendations,
-	});
+	const recommendations = toEnterpriseRecommendations(
+		{ issues: report.issues, recommendations: report.recommendations },
+		getOrgDashboardSettings(account.userId).kpi.slaDays,
+	);
 	const metrics = [
 		["complexity", report.complexityScore],
 		["deadCode", report.deadCodeScore],

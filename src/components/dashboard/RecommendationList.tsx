@@ -38,7 +38,10 @@ export default function RecommendationList({
 
 	const sorted = [...recommendations].sort((a, b) => {
 		const bySeverity = SEVERITY_RANK[a.severity] - SEVERITY_RANK[b.severity];
-		return bySeverity !== 0 ? bySeverity : a.dueDate.localeCompare(b.dueDate);
+		// Dated findings first, soonest due on top
+		return bySeverity !== 0
+			? bySeverity
+			: (a.dueDate ?? "9999").localeCompare(b.dueDate ?? "9999");
 	});
 	const counts = SEVERITIES.map((severity) => ({
 		severity,
@@ -103,24 +106,11 @@ export default function RecommendationList({
 							{item.suggestedAction}
 						</p>
 
-						<dl className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-							{(
-								[
-									["status", item.status],
-									["owner", item.owner],
-									["due", item.dueDate],
-								] as const
-							).map(([key, value]) => (
-								<div key={key}>
-									<dt className="text-xs font-medium text-[var(--text-muted)]">
-										{t(key)}
-									</dt>
-									<dd className="mt-0.5 tabular-nums text-xs text-[var(--text-primary)]">
-										{value}
-									</dd>
-								</div>
-							))}
-						</dl>
+						{item.dueDate && (
+							<p className="mt-4 tabular-nums text-xs text-[var(--text-muted)]">
+								{t("due")}: {item.dueDate}
+							</p>
+						)}
 
 						<p className="mt-3 break-words font-mono text-xs text-[var(--text-muted)]">
 							{t("evidence")}: {item.raw}
