@@ -68,7 +68,7 @@
 			},
 			{
 				"q": "支持哪些语言?",
-				"a": "支持 Python、JavaScript、TypeScript、Go、Rust、C++ 和 Java。复杂度和重复代码对所有语言都会测量。未使用的代码针对 Python，依赖关系针对 Python、JavaScript/TypeScript、Go 和 Java，模块设计针对 C++ 以外的语言。未测量的项目不计入评分，也不视为没有问题。凭证和漏洞依赖库的检查适用于所有语言。"
+				"a": "支持 Python、JavaScript、TypeScript、Go、Rust、C++ 和 Java。复杂度和重复代码对所有语言都会测量。未使用的代码针对 Python，依赖关系针对 Python、JavaScript/TypeScript、Go、Rust 和 Java，模块设计针对 C++ 以外的语言。未测量的项目不计入评分，也不视为没有问题。凭证和漏洞依赖库的检查适用于所有语言。"
 			},
 			{
 				"q": "是开源的吗?",
@@ -545,13 +545,8 @@
 					"security": "凭证、漏洞依赖库、容易被利用的写法"
 				},
 				{
-					"language": "JavaScript / TypeScript / Go / Java",
+					"language": "JavaScript / TypeScript / Go / Rust / Java",
 					"quality": "复杂度、重复、依赖关系、模块设计",
-					"security": "凭证、漏洞依赖库"
-				},
-				{
-					"language": "Rust",
-					"quality": "复杂度、重复、模块设计",
 					"security": "凭证、漏洞依赖库"
 				},
 				{
