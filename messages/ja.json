@@ -68,7 +68,7 @@
 			},
 			{
 				"q": "どの言語に対応していますか?",
-				"a": "Python、JavaScript、TypeScript、Go、Rust、C++、Javaに対応しています。複雑さと重複コードは全言語で測定します。使われていないコードはPython、依存関係はPython・JavaScript/TypeScript・Go・Java、部品の設計はC++以外の言語で測定します。測定していない項目はスコアに含めず、「問題なし」とも数えません。認証情報と脆弱なライブラリの検出は、どの言語でも行います。"
+				"a": "Python、JavaScript、TypeScript、Go、Rust、C++、Javaに対応しています。複雑さと重複コードは全言語で測定します。使われていないコードはPython、依存関係はPython・JavaScript/TypeScript・Go・Rust・Java、部品の設計はC++以外の言語で測定します。測定していない項目はスコアに含めず、「問題なし」とも数えません。認証情報と脆弱なライブラリの検出は、どの言語でも行います。"
 			},
 			{
 				"q": "オープンソースですか?",
@@ -551,13 +551,8 @@
 					"security": "認証情報、脆弱なライブラリ、悪用されやすい書き方"
 				},
 				{
-					"language": "JavaScript / TypeScript / Go / Java",
+					"language": "JavaScript / TypeScript / Go / Rust / Java",
 					"quality": "複雑さ、重複、依存関係、部品の設計",
-					"security": "認証情報、脆弱なライブラリ"
-				},
-				{
-					"language": "Rust",
-					"quality": "複雑さ、重複、部品の設計",
 					"security": "認証情報、脆弱なライブラリ"
 				},
 				{

@@ -68,7 +68,7 @@
 			},
 			{
 				"q": "Which languages does it support?",
-				"a": "Python, JavaScript, TypeScript, Go, Rust, C++ and Java. Complexity and duplicate code are measured for every language. Unused code is measured for Python, dependencies for Python, JavaScript/TypeScript, Go and Java, and the design of parts for every language except C++. An area that is not measured is left out of the score rather than counted as clean. Credentials and vulnerable libraries are checked in every language."
+				"a": "Python, JavaScript, TypeScript, Go, Rust, C++ and Java. Complexity and duplicate code are measured for every language. Unused code is measured for Python, dependencies for Python, JavaScript/TypeScript, Go, Rust and Java, and the design of parts for every language except C++. An area that is not measured is left out of the score rather than counted as clean. Credentials and vulnerable libraries are checked in every language."
 			},
 			{
 				"q": "Is it open source?",
@@ -545,13 +545,8 @@
 					"security": "Credentials, vulnerable libraries, exploitable code patterns"
 				},
 				{
-					"language": "JavaScript / TypeScript / Go / Java",
+					"language": "JavaScript / TypeScript / Go / Rust / Java",
 					"quality": "Complexity, duplication, dependencies, design of parts",
-					"security": "Credentials, vulnerable libraries"
-				},
-				{
-					"language": "Rust",
-					"quality": "Complexity, duplication, design of parts",
 					"security": "Credentials, vulnerable libraries"
 				},
 				{
