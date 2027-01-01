@@ -1,5 +1,6 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { useLocale } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -14,6 +15,7 @@ const LANGUAGE_NAMES: Record<(typeof routing.locales)[number], string> = {
 export default function LanguageSwitcher() {
 	const locale = useLocale();
 	const pathname = usePathname();
+	const query = useSearchParams().toString();
 	const [open, setOpen] = useState(false);
 	const containerRef = useRef<HTMLDivElement>(null);
 
@@ -50,7 +52,7 @@ export default function LanguageSwitcher() {
 					{routing.locales.map((l) => (
 						<Link
 							key={l}
-							href={pathname}
+							href={{ pathname, query }}
 							locale={l}
 							onClick={() => setOpen(false)}
 							className={`block px-3 py-2 text-sm transition-colors hover:bg-[var(--bg-subtle)] ${
