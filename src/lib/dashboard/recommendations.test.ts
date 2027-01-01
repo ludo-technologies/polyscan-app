@@ -71,6 +71,31 @@ describe("toEnterpriseRecommendations", () => {
 		]);
 	});
 
+	it.each([
+		"Move the hardcoded secret out of deploy.yml",
+		"Remove the hardcoded secrets from deploy.yml",
+		"Stop logging database credentials",
+		"Rotate the leaked API tokens",
+		"Use bound parameters to prevent SQL injections",
+	])("files free text under Security: %s", (text) => {
+		const recommendations = toEnterpriseRecommendations(
+			{
+				issues: [{ Description: text, File: "a.yml", FirstSeenAt }],
+				recommendations: [text, { title: text, evidence: "a.yml" }],
+			},
+			SLA_DAYS,
+		);
+
+		expect(recommendations).toHaveLength(3);
+		for (const recommendation of recommendations) {
+			expect(recommendation).toMatchObject({
+				category: "Security",
+				severity: "high",
+			});
+			expect(recommendation.suggestedAction).toContain("security fix");
+		}
+	});
+
 	it("dates a finding from the audit that first reported it, and leaves LLM advice undated", () => {
 		const [finding, advice] = toEnterpriseRecommendations(
 			{
